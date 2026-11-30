@@ -3,10 +3,16 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  overflow: hidden;
+  max-height: 120px;
 
   padding: 0.75rem 1rem;
   background-color: $deep-forest;
   color: $warm-porcelain;
+
+  opacity: 1;
+  transition: opacity 300ms ease, max-height 300ms ease, padding 300ms ease;
+  animation: hidden-notice-in 200ms ease-out;
 
   &__content {
     flex: 1;
@@ -50,4 +56,23 @@
       color: lighten($golden-yellow, 10%);
     }
   }
+
+  &--dismissing {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hidden-notice {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes hidden-notice-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
