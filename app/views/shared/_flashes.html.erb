@@ -10,6 +10,7 @@
         class="flash flash--<%= variant %>"
         role="<%= role %>"
         data-controller="flash"
+        data-flash-dismissing-class="flash--dismissing"
         data-flash-timeout-value="<%= variant == "notice" ? 5000 : 0 %>"
       >
         <span class="flash__message">
