@@ -1,0 +1,23 @@
+<div id="<%= dom_id(shared_workout) %>"
+     class="hidden-notice"
+     role="status">
+
+  <i class="hidden-notice__icon fa-solid fa-user fa-fw" aria-hidden="true"></i>
+
+  <div class="hidden-notice__content">
+    <div class="hidden-notice__text">
+      Hidden from the feed
+    </div>
+
+    <div class="hidden-notice__hint">
+      Show it again any time in Progress
+    </div>
+  </div>
+
+  <%= button_to "Undo",
+    shared_workout_path(shared_workout),
+    method: :patch,
+    params: { shared_workout: { hidden: false } },
+    class: "hidden-notice__undo",
+    form_class: "hidden-notice__form" %>
+</div>

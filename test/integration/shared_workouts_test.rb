@@ -145,6 +145,8 @@ class SharedWorkoutsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_turbo_stream action: "replace",
       target: "visibility_shared_workout_#{shared_workout.id}"
+    assert_turbo_stream action: "replace",
+      target: "shared_workout_#{shared_workout.id}"
 
     assert_not_nil shared_workout.reload.hidden_at
   end

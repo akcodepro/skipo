@@ -34,11 +34,18 @@ class SharedWorkoutsController < ApplicationController
     if @shared_workout.update(hidden_at: hidden ? Time.current : nil)
       respond_to do |format|
         format.turbo_stream do
-          render turbo_stream: turbo_stream.replace(
-            helpers.dom_id(@shared_workout, :visibility),
-            partial: "shared_workouts/post_visibility",
-            locals: { shared_workout: @shared_workout }
-          )
+          render turbo_stream: [
+            turbo_stream.replace(
+              helpers.dom_id(@shared_workout, :visibility),
+              partial: "shared_workouts/post_visibility",
+              locals: { shared_workout: @shared_workout }
+            ),
+            turbo_stream.replace(
+              helpers.dom_id(@shared_workout),
+              partial: hidden ? "shared_workouts/hidden_notice" : "shared_workouts/shared_workout",
+              locals: { shared_workout: @shared_workout }
+            )
+          ]
         end
 
         format.html do
