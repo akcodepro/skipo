@@ -135,6 +135,20 @@ class SharedWorkoutsTest < ActionDispatch::IntegrationTest
     assert_redirected_to shared_workouts_path
   end
 
+  test "updates visibility with turbo stream" do
+    shared_workout = create_shared_workout(user: @user)
+
+    patch shared_workout_path(shared_workout),
+      params: { shared_workout: { hidden: "true" } },
+      as: :turbo_stream
+
+    assert_response :success
+    assert_turbo_stream action: "replace",
+      target: "visibility_shared_workout_#{shared_workout.id}"
+
+    assert_not_nil shared_workout.reload.hidden_at
+  end
+
   test "cannot hide someone else's post" do
     other_user = create_user(name: "Sam")
     shared_workout = create_shared_workout(user: other_user)

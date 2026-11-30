@@ -32,8 +32,20 @@ class SharedWorkoutsController < ApplicationController
     hidden = visibility_params[:hidden] == "true"
 
     if @shared_workout.update(hidden_at: hidden ? Time.current : nil)
-      redirect_back fallback_location: shared_workouts_path,
-                    notice: hidden ? "Hidden from the feed." : "Back on the feed."
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace(
+            helpers.dom_id(@shared_workout, :visibility),
+            partial: "shared_workouts/post_visibility",
+            locals: { shared_workout: @shared_workout }
+          )
+        end
+
+        format.html do
+          redirect_back fallback_location: shared_workouts_path,
+                        notice: hidden ? "Hidden from the feed." : "Back on the feed."
+        end
+      end
     else
       redirect_back fallback_location: shared_workouts_path,
                     alert: @shared_workout.errors.full_messages.first

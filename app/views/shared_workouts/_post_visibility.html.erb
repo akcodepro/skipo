@@ -1,9 +1,10 @@
 <% hidden = shared_workout.hidden? %>
 
 <details class="<%= class_names(
-  'post-visibility',
-  'post-visibility--hidden': hidden
-) %>">
+    'post-visibility',
+    'post-visibility--hidden': hidden
+    ) %>"
+    id="<%= dom_id(shared_workout, :visibility) %>">
 
   <summary class="post-visibility__trigger">
     <i
