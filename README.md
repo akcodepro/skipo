@@ -16,10 +16,11 @@ Every jump rope app I tried was a Tabata timer with a rope icon. I wanted workou
 
 - **Generate** a workout from duration, focus and difficulty (Mistral via RubyLLM)
 - **Train** with work and rest timers, pause and stop
+- **Finish** on a celebration screen, then share it to the feed with an optional caption and photo
 - **Progress:** weekly and monthly activity, a calendar, how you train, and full history including stopped sessions
-- **Feed:** posts from other jumpers with photos, the workout's moves and like counts
+- **Feed:** posts from other jumpers with photos, the workout's moves and likes. Your own posts can be hidden and shown again at any time
 
-**Next:** like and unlike, the workout complete screen, and sharing your own session with a photo.
+**Next:** installing SKIPO on your home screen, and demo posts on the demo account.
 
 ## How generation works
 
