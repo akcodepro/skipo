@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.11
+**Version:** 0.12
 **Status:** Exploratory
 
 ## Product
@@ -160,7 +160,7 @@ Purpose:
 
 The user should be prompted to share, but sharing must remain optional.
 
-Only completed workouts can be shared. A stopped workout shows a neutral, positive summary of what the user did (for example, the minutes completed), without a share prompt. Final wording to be defined.
+Only completed workouts can be shared. A stopped workout shows a neutral, positive summary of what the user did (for example, the minutes completed), without a share prompt.
 
 The moment should feel joyful (confetti or similar), without overdoing it.
 
@@ -170,15 +170,15 @@ Primary actions:
 
 **Done**
 
-Layout (decided November 2026, "Complete B" on the canvas):
+Layout (decided November 2026, "Complete B" on the canvas, shipped):
 
 - **A card over the finished page.** The page behind it is dimmed (Forest-tinted), the navbar is back, and confetti flies between the dimmed page and the card, so the pieces stay in full colour. The card never scrolls
-- **Card 1, celebrate:** "Workout complete" label in orange, the time jumped as the big number ("15 min"), the workout title, and a short congratulation picked at random. **Share workout** (orange) and **Done**
-- **Card 2, share:** the title and duration as a reminder, a caption field and a small photo picker, both marked "optional" in small Mauve type. **Share to feed** and **Not now**. A back arrow returns to card 1
-- **Steps move with buttons, not swipes**, so typing a caption never fights a swipe and skipping is obvious. Two small dots show which card is open
-- **Confetti:** canvas-confetti, brand colours, mixed shapes (stars, waves, sparkles, dots), plays once on card 1. Custom SVG paths are possible, so the S symbol can join the shapes as an experiment. Respects reduced motion
-- **Stopped:** same card, calm. No confetti, no share. Mauve "Workout stopped" with the orange unclosed ring from History, "8 of 15 min", a gentle message, **Done** only, and a quiet line: "Only finished workouts can be shared."
-- **Where the buttons go:** Done → Progress (the new session at the top of History). Share to feed → the top of the Feed (newest first, so the new post is there, give or take anyone posting at the same moment)
+- **Card 1, celebrate:** "Workout complete" label in orange, the time jumped as the big number ("15 min"), the workout title, and a short congratulation picked at random. **Share workout** (orange) and **Done** (a quiet text button)
+- **Card 2, share:** a caption field and a photo picker with an instant preview, both marked "optional" in small Mauve type. **Share to feed** and **Not now**. A back arrow returns to card 1
+- **Steps move with buttons, not swipes**, so typing a caption never fights a swipe and skipping is obvious
+- **Confetti:** canvas-confetti from both bottom corners, brand colours, with a brand S burst. Respects reduced motion
+- **Stopped:** same card, calm. No confetti, no share. Mauve "Workout stopped", "8 of 15 min", a gentle message, **Done** only, and a quiet line: "Only finished workouts can be shared."
+- **Where the buttons go:** Done → Progress (the new session at the top of History). Share to feed → the top of the Feed
 
 ---
 
@@ -191,17 +191,30 @@ The feed should feel like an extension of the workout experience rather than a s
 Layout (decided November 2026, "Feed D" on the canvas):
 
 - **Full width, no cards.** Each post sits on a porcelain block; a thin grey band separates posts. No band between the page title and the first post
-- **Same structure for every post:** avatar, name and relative time ("7h ago"), then title on the left and duration on the right, then the optional caption, then the media, then focus pills on the left and the like on the right
+- **Same structure for every post:** avatar, name and relative time ("7h ago"), then title on the left and duration on the right, then the optional caption, then the media, then the footer: focus pills (and, on your own posts, the visibility dropdown) on the left, the like on the right
 - **Media, one fixed height for every post**, so the feed has a steady rhythm:
   - With a photo: a carousel, photo first (edge to edge, cropped to fill), then the moves. Two small dots show which panel is open
   - Without a photo: the moves only, no carousel. A white full-width panel, moves in two columns, the first 10 shown, then "See X more exercises"
 - **Avatar:** the initial on a brand colour picked from the user's id (Orange, Forest, Mauve, Yellow), so a person always has the same colour. Forest text on the light colours. Profile photos replace it later
-- **The like:** a thumb with the count right after it, on the right where the thumb rests. Not liked: Mauve outline. Liked: filled Warm Orange (not red: Deep Brick is for errors only). The tap animation starts when the finger lifts (`click`): 1.2x pop, a −12° tilt, a small burst of brand-colour dots, about 0.4 s
+- **The like:** a thumb with the count right after it, on the right where the thumb rests. Not liked: Mauve outline. Liked: filled Warm Orange (not red: Deep Brick is for errors only). The tap animation starts when the finger lifts (`click`): 1.2x pop, a −12° tilt, a small burst of brand-colour dots, about 0.4 s. (The orange thumb reads as "very Strava" to a first-time viewer: brand colour and like icon are a v1.1 conversation)
 - **Fundamentals pill** only when it was the workout's only focus, as on Progress
 - **Page title** scrolls away with the content, like Progress. A sticky frosted header is a later decision for every page at once
 - **Browse only in V1.** Swiping the carousel and "See X more" are the only interactions besides the like. Later: tapping a post opens the full workout with "Do this workout"
 
 Comments are outside V1. When they come: a comment icon and count next to the like, plus the latest comments, each with its own like.
+
+### Hiding or showing a post (decided and shipped November 2026, "Hide or show a post" on the canvas)
+
+A shared post is never deleted: it is **hidden** (`hidden_at`) and can be shown again at any time. Sharing a hidden workout again means un-hiding it.
+
+- **The control:** a small dropdown on your own posts only, "On feed ⌄" or "Only me ⌄", with `fa-users` (on the feed) or `fa-user` (only you). Tapping opens a little menu with both options, the current one ticked. It is information first, a control second, so it stays light: outlined, 11px like the pills, Mauve when "Only me"
+- **Why a dropdown with a chevron:** a plain label didn't look tappable, and the chevron is the familiar "who can see this" pattern. A switch was considered and kept for a future details view: a column of switches down Progress would read like a settings screen
+- **The lock icon is not used:** on the Train form, the lock already means "always included, you can't change this"
+- **The menu opens upwards,** so it never ends up under the fixed bottom navbar
+- **Where it shows:** on Progress, at the right end of the focus pills line, for sessions that have a post (stopped and never-shared rows show nothing; "share a past workout" is US-29). On the Feed, after the focus pills of your own posts
+- **On Progress,** choosing an option flips the dropdown in place, no page jump
+- **On the Feed,** choosing "Only me" swaps the whole post for a Forest notice: "Hidden from the feed", "Show it again any time in Progress", and a yellow **Undo**. Undo brings the post back. The notice fades in, then fades and collapses after 6 seconds, so the posts below glide up. Reduced motion is respected
+- **Later:** smooth the post → notice swap with the View Transitions API; close the menu on a tap outside; a "my posts" feed filter that shows your hidden posts with "Only me"
 
 ---
 
@@ -221,7 +234,7 @@ Layout (decided October 2026, "Progress D" on the canvas):
   - **Bars:** one thin bar per week (per month for 1Y and All), rounded top and flat base. The current week in orange
   - **Calendar:** one dot per day, bigger for longer sessions, the current week in orange. Missed weeks show as gaps, no extra message needed
 - **How you train:** two labelled tiles, "Go-to duration" and "Go-to level" (the most common values, not averages), then one stacked bar, "What you pick on top of Fundamentals", with a legend in percentages. Each pick counts once per session; a session with only Fundamentals counts as "Fundamentals only"
-- **History:** full-width rows separated by dividers, no cards. Each row: date, title, time, the first moves ("Basic Bounce · Boxer Step · +6") and pills for the focuses the user picked (icon plus text)
+- **History:** full-width rows separated by dividers, no cards. Each row: date, title, time, the first moves ("Basic Bounce · Boxer Step · +6"), then a bottom line with pills for the focuses the user picked (icon plus text) on the left and, for shared sessions, the visibility dropdown on the right
 
 Rules:
 
@@ -268,6 +281,8 @@ Sharing is optional and should never block completion of the workout.
 **Publish**
 ↓
 **Workout appears in public feed**
+↓
+**Hide or show it again, from the Feed or Progress, at any time**
 
 Users can browse the feed independently from completing their own workouts.
 
@@ -281,6 +296,7 @@ Include:
 - Optional workout photo
 - Workout details
 - Likes
+- Hiding and showing your own posts
 
 Defer:
 
@@ -350,6 +366,8 @@ Illustrations should be:
 For early implementation, large icons such as Font Awesome can be used as placeholders.
 
 Each focus category has its own icon, reused wherever that category appears (Train form tiles, generated workout chips, exercise detail sheet, Progress history pills, Feed pills).
+
+Icons keep one meaning across the app: the lock means "always included" (Fundamentals); `fa-users` / `fa-user` mean "on the feed" / "only me".
 
 Planned spots for exercise illustrations: the exercise detail sheet ("Demo video coming soon" slot) and the Rest and Get Ready phases of the active workout, next to "Up next".
 
@@ -441,7 +459,7 @@ They are not intended to define exact content, copy, navigation or final compone
 
 Content and UI details should be refined during implementation.
 
-Mockups for the generated workout, the active workout, the Progress tab, the Feed and the workout complete screen live on the "SKIPO generated workout options" canvas.
+Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen and hiding a post live on the "SKIPO generated workout options" canvas.
 
 ---
 
@@ -467,7 +485,7 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Allowed durations are defined once, on the Workout model, and validated server-side
 - Global exercise library with categories and difficulty
 - Pause/resume in the browser only; stopped workouts cannot be shared
-- AI: RubyLLM with Mistral, structured output validated in code
+- AI: RubyLLM with Mistral (paid API since November 2026), structured output validated in code
 - Custom organic S established as the primary brand symbol
 - Train tab uses the S symbol; Progress and Feed use conventional icons
 - Front-end conventions (BEM, one block per file, components) documented in CSS.md
@@ -477,6 +495,7 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Progress: 3M / 1Y / All, weekly bars with a swipe to a calendar, "How you train", full-width history. Human units, Fundamentals shown only when it was the only focus, stopped sessions shown quietly and counted
 - Workout complete: a card over the dimmed page with confetti in between, celebrate then share (caption and photo together, both optional), buttons not swipes. Done → Progress, Share → Feed. Stopped: calm, no share
 - Feed: full width with bands between posts, one post structure, fixed-height media (photo carousel or moves panel), avatar colour from the user's id, thumb like in orange with a pop, tilt and burst on release. Browse only in V1
+- Posts are hidden, never deleted: an "On feed / Only me" dropdown (`fa-users` / `fa-user`) on your own posts, in the Feed and on Progress; hiding from the Feed shows an Undo notice that fades
 
 ---
 
@@ -488,5 +507,5 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Final illustration approach
 - Error and loading states
 - What "Mixed" focus means for the generator
-- Progress: should tapping a bar or a history row open details (for example the exercise sheet, or the workout again)?
 - Sticky frosted header (SKIPO + Log out, and possibly page titles) on every page, or scroll away?
+- Brand colour and like icon: something less "Strava" (v1.1)
