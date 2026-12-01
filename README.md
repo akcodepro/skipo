@@ -20,7 +20,7 @@ Every jump rope app I tried was a Tabata timer with a rope icon. I wanted workou
 - **Progress:** weekly and monthly activity, a calendar, how you train, and full history including stopped sessions
 - **Feed:** posts from other jumpers with photos, the workout's moves and likes. Your own posts can be hidden and shown again at any time
 
-**Next:** installing SKIPO on your home screen, and demo posts on the demo account.
+**Next:** installing SKIPO on your home screen.
 
 ## How generation works
 
