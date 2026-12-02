@@ -1,0 +1,12 @@
+<div class="install-steps">
+  <p class="install-steps__name"><%= name %></p>
+
+  <ol class="install-steps__list">
+    <% steps.each_with_index do |step, index| %>
+      <li class="install-steps__step">
+        <span class="install-steps__number" aria-hidden="true"><%= index + 1 %></span>
+        <%= step %>
+      </li>
+    <% end %>
+  </ol>
+</div>
