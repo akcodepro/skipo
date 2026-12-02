@@ -36,6 +36,20 @@
     <meta name="twitter:description" content="<%= description %>">
     <meta name="twitter:image" content="<%= og_image %>">
 
+    <%# Desktop: send big screens with a mouse to the stage (/stage),
+                 unless this page is already inside its iframe %>
+    <script>
+      if (
+        window.self === window.top &&
+        window.location.pathname !== "/stage" &&
+        window.matchMedia(
+          "(min-width: 1024px) and (pointer: fine) and (hover: hover)"
+        ).matches
+      ) {
+        window.location.replace("/stage");
+      }
+    </script>
+
     <%# Stylesheets and JavaScript %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
