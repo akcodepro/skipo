@@ -1,0 +1,66 @@
+
+<div class="stage">
+
+  <div class="stage__blob stage__blob--mist" aria-hidden="true"></div>
+  <div class="stage__blob stage__blob--yellow" aria-hidden="true"></div>
+
+  <section class="stage__intro">
+
+    <div class="stage__brand">
+      SKIPO
+    </div>
+
+    <h1 class="stage__title">
+      Jump rope workouts, built around what you want to train.
+    </h1>
+
+    <p class="stage__text">
+      Pick a duration, a focus and a level. SKIPO's AI coach builds the
+      workout, times every move, and keeps your progress. Share the good
+      ones with the community.
+    </p>
+
+    <div class="stage__demo">
+      <p class="stage__demo-label">
+        Try it right here, as Jamie
+      </p>
+
+      <p class="stage__demo-login">
+        jumper@example.com · letsjump
+      </p>
+    </div>
+
+  </section>
+
+  <div class="stage__device">
+    <%= render "shared/device_frame", src: root_url %>
+  </div>
+
+  <aside class="stage__aside">
+
+    <div class="stage__qr">
+      <%= qr_code_svg(root_url) %>
+    </div>
+
+    <h2 class="stage__heading">
+      Made for your phone
+    </h2>
+
+    <p class="stage__text">
+      Scan to open SKIPO there, then add it to your home screen.
+      It works like a real app, no store needed.
+    </p>
+
+    <div class="stage__platforms">
+      <%= render "shared/install_steps",
+        name: "iPhone (Safari)",
+        steps: [ "Tap Share in the toolbar", "Choose Add to Home Screen", "Tap Add, top right" ] %>
+
+      <%= render "shared/install_steps",
+        name: "Android (Chrome)",
+        steps: [ "Open Chrome's ⋮ menu", "Tap Install app or Add to Home screen", "Confirm with Install" ] %>
+    </div>
+
+  </aside>
+
+</div>

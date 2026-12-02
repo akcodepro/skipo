@@ -1,0 +1,46 @@
+.install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba($deep-forest, 0.12);
+  border-radius: 16px;
+  background: $warm-porcelain;
+  text-align: left;
+
+  &__name {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__step {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: $smoky-mauve;
+  }
+
+  &__number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: $deep-forest;
+    color: $warm-porcelain;
+    font-size: 11px;
+    font-weight: 700;
+  }
+}

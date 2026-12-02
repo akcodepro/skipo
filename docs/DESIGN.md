@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.12
+**Version:** 0.13
 **Status:** Exploratory
 
 ## Product
@@ -19,7 +19,7 @@ The social feed is part of V1 but should remain secondary to the workout experie
 
 ### 1. Mobile first
 
-The primary experience is designed for a phone and should not depend on desktop layouts.
+The primary experience is designed for a phone and should not depend on desktop layouts. On laptops, SKIPO shows itself inside a phone frame (the desktop stage) rather than stretching to the window.
 
 ### 2. Immediate understanding
 
@@ -244,6 +244,30 @@ Rules:
 
 ---
 
+### Desktop stage (decided and shipped December 2026, "How SKIPO introduces itself" on the canvas, #192)
+
+SKIPO is made for phones, but recruiters open it on a laptop. On large screens with a mouse, SKIPO shows itself on a **stage** instead of a stretched mobile layout.
+
+- **Who sees it:** screens at least 1024px wide, with a precise pointer and hover (a mouse). Phones and iPads never do. A script at the top of every app page sends those visitors to `/stage`, unless the page is already inside the stage's frame
+- **Middle:** a CSS-drawn iPhone 18 Pro (402×874 screen, island, status bar with the visitor's local time, signal, Wi-Fi and battery drawn as small SVGs). The real app runs inside it, in an iframe, so it behaves exactly as on a phone: mobile layout, fixed navbar and sheets kept inside the frame, login included
+- **Left:** the SKIPO wordmark, a headline ("Jump rope workouts, built around what you want to train."), a short intro, and a card with the demo login (Jamie) so visitors can try it right there
+- **Right:** a QR code to the live app ("Made for your phone"), and two small install guides side by side, iPhone (Safari) and Android (Chrome), so someone who scanned can follow the steps on their phone
+- **Background:** Mist, with two soft blobs (Forest-tinted and pale yellow) peeking out from behind the phone
+- **Small windows:** the phone scales down with the window height (1, 0.9, 0.8, 0.7) without changing the app's size inside. Below 1280px wide, the stage drops to two columns: intro and a compact QR block on the left, the phone on the right
+- **Later:** deep links (opening `/feed` on a laptop currently starts the frame at home); the same frame for README screenshots and the showcase GIF
+
+### Installing SKIPO (planned, #175, US-28)
+
+Friends who tried SKIPO stayed in the browser and didn't know it could live on the home screen. Installation should be easy to find without interrupting workouts.
+
+- **Header link:** "Install" in Mauve next to the SKIPO wordmark. A gentle pulse (Mauve and Forest) two or three times on the first load, then still; never a constant animation. Hidden when SKIPO already runs as an installed app
+- **Android / Chrome:** the link opens the browser's own install dialog (`beforeinstallprompt`)
+- **iPhone / Safari:** no install button is possible, so the link opens a short guide sheet: Share, Add to Home Screen, Add (the `install-steps` component, shared with the desktop stage)
+- **Landing and login:** a quiet hint, "Best as an app: add SKIPO to your home screen", a link on phones
+- **No post-workout prompt:** dropped as too pushy
+
+---
+
 ## Primary User Flow
 
 **Home**
@@ -331,7 +355,7 @@ Mobile-native bottom tab bar, styled close to Apple's Liquid Glass.
 - Profile accessed via the avatar in the header
 - Hidden during workout generation and the active workout, shown again on the complete screen
 - Logged-out users see a landing page with sign up / log in, and no tab bar
-- Desktop: same mobile layout in a centred column for V1 (the `.screen` component)
+- Desktop: the app runs inside a phone frame on the desktop stage (see above). iPads get the mobile layout in a centred column (the `.screen` component)
 - Glass effect on the nav bar only. It must stay readable over any content and look right on iPhone Safari, where refraction effects may not render
 - Active tab set server-side, tap interactions only (no hover-driven behaviour)
 - Look (November 2026): light frosted bar at 80% width, a hairline border and a soft two-layer shadow. The active tab is a soft tint with the icon in Warm Orange and the label in Forest. Sits low in the installed app, just clear of the home indicator
@@ -363,7 +387,7 @@ Illustrations should be:
 - Playful
 - Consistent with the brand palette
 
-For early implementation, large icons such as Font Awesome can be used as placeholders.
+For early implementation, large icons such as Font Awesome can be used as placeholders. Icons are served from the app itself (the `font-awesome-sass` gem), not an external server. SF Symbols can't be used: their licence covers Apple-platform designs only.
 
 Each focus category has its own icon, reused wherever that category appears (Train form tiles, generated workout chips, exercise detail sheet, Progress history pills, Feed pills).
 
@@ -459,7 +483,7 @@ They are not intended to define exact content, copy, navigation or final compone
 
 Content and UI details should be refined during implementation.
 
-Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen and hiding a post live on the "SKIPO generated workout options" canvas.
+Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen, hiding a post, the desktop stage and installing SKIPO live on the "SKIPO generated workout options" canvas.
 
 ---
 
@@ -496,6 +520,8 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Workout complete: a card over the dimmed page with confetti in between, celebrate then share (caption and photo together, both optional), buttons not swipes. Done → Progress, Share → Feed. Stopped: calm, no share
 - Feed: full width with bands between posts, one post structure, fixed-height media (photo carousel or moves panel), avatar colour from the user's id, thumb like in orange with a pop, tilt and burst on release. Browse only in V1
 - Posts are hidden, never deleted: an "On feed / Only me" dropdown (`fa-users` / `fa-user`) on your own posts, in the Feed and on Progress; hiding from the Feed shows an Undo notice that fades
+- Laptops and desktops get the desktop stage: the real app in a CSS-drawn phone frame, an intro with the demo login, and a QR code with install steps
+- Installing SKIPO: a quiet "Install" link in the header and a hint on the landing page; no post-workout prompt
 
 ---
 
