@@ -1,5 +1,9 @@
 <iframe
-  src="<%= root_path %>"
+  src="<%= root_url %>"
   width="390"
   height="844">
 </iframe>
+
+<div class="stage__qr">
+  <%= qr_code_svg(root_url) %>
+</div>
