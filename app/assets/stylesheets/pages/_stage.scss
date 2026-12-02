@@ -1,0 +1,15 @@
+.stage {
+  --device-scale: 1;
+
+  @media (max-height: 980px) {
+    --device-scale: 0.9;
+  }
+
+  @media (max-height: 880px) {
+    --device-scale: 0.8;
+  }
+
+  @media (max-height: 780px) {
+    --device-scale: 0.7;
+  }
+}

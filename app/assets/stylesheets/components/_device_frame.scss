@@ -6,8 +6,16 @@ $device-bezel: 11px;
 $device-status-bar-height: 62px;
 $device-island-width: 95px;
 $device-island-height: 36.67px;
+$device-frame-height: $device-screen-height + 2 * $device-bezel;
 
 .device-frame {
+  scale: var(--device-scale, 1);
+  transform-origin: top center;
+
+  margin-bottom: calc(
+    calc((var(--device-scale, 1) - 1) * #{$device-frame-height})
+  );
+
   box-sizing: content-box;
   width: $device-screen-width;
   height: $device-screen-height;

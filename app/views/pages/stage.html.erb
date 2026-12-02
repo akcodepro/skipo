@@ -1,7 +1,15 @@
-<div class="stage__device">
-  <%= render "shared/device_frame", src: root_url %>
-</div>
+<div class="stage">
 
-<div class="stage__qr">
-  <%= qr_code_svg(root_url) %>
+  <section class="stage__intro">
+    <%# Intro content %>
+  </section>
+
+  <div class="stage__device">
+    <%= render "shared/device_frame", src: root_url %>
+  </div>
+
+  <div class="stage__qr">
+    <%= qr_code_svg(root_url) %>
+  </div>
+
 </div>
