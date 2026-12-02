@@ -19,6 +19,7 @@ Every jump rope app I tried was a Tabata timer with a rope icon. I wanted workou
 - **Finish** on a celebration screen, then share it to the feed with an optional caption and photo
 - **Progress:** weekly and monthly activity, a calendar, how you train, and full history including stopped sessions
 - **Feed:** posts from other jumpers with photos, the workout's moves and likes. Your own posts can be hidden and shown again at any time
+- **On a laptop**, SKIPO opens in a phone frame, with a QR code to take it to your phone.
 
 **Next:** installing SKIPO on your home screen.
 

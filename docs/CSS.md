@@ -1,6 +1,6 @@
 # SKIPO: CSS conventions
 
-**Version:** 0.5
+**Version:** 0.6
 
 ## Naming: BEM
 
@@ -8,7 +8,7 @@
 - **Element:** a part that only makes sense inside its block, joined with `__`. `.resume-banner__text`
 - **Modifier:** a variant or state of a block or element, joined with `--` (two hyphens, always). `.button--small`, `.choice-tile--locked`
 - Name by what it **is** or **does**, never by how it looks. `.button--primary`, not `.button--orange`
-- Style classes only. No tag selectors inside a block (`.resume-banner p`), and no position-based selectors (`> span:first-child`). Give the element a class instead
+- Style classes only. No tag selectors inside a block (`.resume-banner p`), and no position-based selectors (`> span:first-child`). Give the element a class instead. **Exception:** markup you can't add classes to (the rqrcode SVG in `.stage__qr`), with a comment saying why
 - A block never styles another block. Combine them in the HTML: `class="button button--secondary button--small"`
 - **Mix** for spacing: a parent's element can sit on a child block (`class="button button--primary auth__action"`) to position it. The parent's element only does positioning (margin, alignment), never colours or sizes
 - States are modifiers too (`__link--active`, `field--invalid`), never `is-active`. Build conditional classes with `class_names`
@@ -16,6 +16,7 @@
 - Different screens get different blocks, even when they share a page (the active workout and its summary)
 - Something that **replaces** another block (the hidden notice replacing a feed post) is its own block, not an element of the thing it replaces
 - Modifiers of an element sit inside that element's rule: `&__option { &--current {} }`
+- The same element in two contexts (`stage__text` in the intro and the aside) can be targeted with `&__aside &__text` inside a media query; keep it rare
 
 ## Files
 
@@ -25,7 +26,8 @@
 - `config/`: variables only (colours, fonts, layout, Bootstrap overrides). Produces no CSS on its own
 - `_base.scss`: global element rules (`body`), imported after Bootstrap
 - Every new file gets imported in its folder's `_index.scss`
-- Inside a block: base declarations first, then modifiers, then elements (Sass warns about declarations after nested rules)
+- Inside a block: base declarations first, then media queries, then modifiers, then elements (Sass warns about declarations after nested rules). One block = one rule, never two `.block {}` rules in a file
+- Measurements a component depends on (the device frame) live as Sass variables at the top of its file
 
 ## Gotchas
 
@@ -35,24 +37,35 @@
 - `link_to` takes `class:` directly. `html: { class: }` is a `simple_form_for` option, and on `link_to` it just outputs an `html` attribute
 - **`button_to` generates a `<form>`.** `class:` styles the button; style the form with `form_class:` (usually `margin: 0`, sometimes `display: flex`). In a flex row, the **form** is the flex item, so `flex-shrink: 0` goes on the form, not the button
 - **Bootstrap reserves common class names:** `.progress`, `.card`, `.alert`, `.badge`, `.nav`, `.modal`, `.toast`, `.btn` and more. A block named like one of them inherits Bootstrap styles (the Progress page once collapsed into a 1rem grey bar). When a block looks styled before you wrote any CSS for it, check DevTools for a Bootstrap rule, then rename the block (`.progress-page`)
+- **Bootstrap sets `box-sizing: border-box` everywhere:** padding and borders sit **inside** the width. For a frame around content of an exact size (the phone bezel around a 402px screen), use `box-sizing: content-box`, so the padding goes outside
 - When CSS "should work" but doesn't, read the real DOM tree in DevTools, not the ERB
 - **An attribute written twice keeps the first value.** Two `data-flash-dismissing-class` on one element: the browser uses the first and ignores the second, silently
+- **Comments in views:** `<%# … %>`, not `<!-- … -->`. HTML comments are sent to every visitor's browser
 - **Safari shows broken images after a server restart** (cached 304 responses for files that changed): hard reload, or Develop → Disable Caches while working
 - Sizing a child is the parent's job: prefer making the parent flex or grid over `height: 100%`
+- **Absolutely positioned decorations inside a grid** (blobs): without `position: absolute` they become grid items and take cells
+- **`grid-template-areas`** draws the layout as a text map; each element gets a `grid-area` name. Repeating a name across rows makes an element span them (the phone spanning intro and aside)
 - Grow or shrink things on state changes with `transform: scale()`, not `width`/`height`, so nothing around them moves
+- **Shrinking something visually without changing its real size** (the phone and its iframe, so the app still sees 402px): the `scale` property. The page still reserves the unscaled space, so give it back with a negative margin: `margin-bottom: calc((var(--device-scale, 1) - 1) * #{$device-frame-height})`
+- **`calc()` needs spaces around `+` and `-`.** `var(--x) -1` is two values, not a subtraction: the whole `calc()` is invalid and silently ignored
+- **Mixing units inside `clamp()` / `min()` / `max()`** (`2.4vw + 10px`): wrap the sum in `calc()`, or Sass tries to compute it at build time and fails ("Incompatible units"). `#{$sass-var}` drops a Sass variable into a CSS `calc()`
+- **Fluid sizes:** `clamp(min, preferred, max)` follows the window (`vw`) between two limits, for gaps, padding and headline sizes
+- **Rounded frames:** the outer radius = the inner radius + the bezel, so inner and outer corners stay parallel
 - Full-screen layouts: `min-height: 100dvh` (with a `100vh` fallback), never `height: 100vh`, which hides content behind Safari's toolbars. A screen that must cover everything: `position: fixed; inset: 0`
 - A base rotation that must survive `animation: none` goes in the standalone `rotate` property; keyframes then hold only the movement
-- Decorative layers behind content: `isolation: isolate` on the block plus `z-index: -1` on the decoration, or it slides behind the block's own background
-- Position decorations with px, not `%`: `top: -4%` is a percentage of the container's height, so it moves when the page gets taller
+- Decorative layers behind content: `isolation: isolate` on the block plus `z-index: -1` on the decoration, or it slides behind the block's own background. `overflow: hidden` on the block stops decorations from adding a scrollbar
+- Position decorations with px, not `%`: `top: -4%` is a percentage of the container's height, so it moves when the page gets taller. To follow the page centre, use `left: calc(50% - 360px)`
 - Inputs need `font-size: 16px` minimum, or iPhone Safari zooms in on tap
 - Icons: Font Awesome is sized with `font-size`, inline SVGs with `width`/`height`. An icon class used for both sets all three to the same value
 - **Icons of different widths next to text** (`fa-users` vs `fa-user`): add `fa-fw` so every icon gets the same box and the text always starts in the same place
+- Icon glyphs from a font have their own proportions (a wide, short battery). When icons must match each other precisely (the device status bar), draw small inline SVGs instead
 - Inline SVG icons: export the shape alone from Affinity (not the artboard), keep only the `viewBox` and `<path>`, and use `fill="currentColor"` so the icon follows the text colour
+- **Licences:** SF Symbols and Apple's device bezels are for Apple-platform designs only, not a website. Draw your own (the device frame is CSS). The system font stack (`-apple-system, BlinkMacSystemFont, system-ui, sans-serif`) shows SF on Apple devices legitimately
 - Buttons and links styled from scratch need a reset first: `border: 0; background: transparent; padding: 0; font: inherit; color: inherit; text-align: left; text-decoration: none`. `font: inherit` already includes the font family
 - **`<details>` / `<summary>` as a dropdown, no JavaScript:** hide the default triangle with `list-style: none` on the summary **and** `&::-webkit-details-marker { display: none; }` for Safari. Style the open state with `[open]` (`&[open] &__chevron { transform: rotate(180deg); }`). It doesn't close on a tap outside (that needs a small Stimulus controller)
 - **Dropdown menus:** `position: relative` on the block, `position: absolute` on the menu so it floats without pushing the row taller. Near a fixed bottom navbar, open **upwards** (`bottom: calc(100% + 6px)`) rather than raising the `z-index` above the navbar
 - Hiding something without moving the layout: `visibility: hidden` keeps its space, `display: none` removes it
-- **Custom properties only flow down** to children. To affect a sibling, set the variable on a shared parent, for example with `body:has(.page-block)`
+- **Custom properties only flow down** to children. To affect a sibling, set the variable on a shared parent, for example with `body:has(.page-block)`. A component can read a value its page sets, with a fallback: `scale: var(--device-scale, 1)`
 - Data from Ruby or JS to CSS: a custom property (`style="--seconds: 45"`, `element.style.setProperty("--remaining", 0.6)`), then `var()` in the stylesheet. The HTML carries the data, the CSS decides what to do with it
 - A value animated with a 1s `transition` is always one second behind. Aim it at where the value will be when the transition ends (the workout fill looks one second ahead, and stops looking ahead while paused)
 - Seamless looping wave: draw it twice as wide as the screen and slide it by `-50%` with a `linear` animation
@@ -68,6 +81,7 @@
 - Dark overlay pills behind dots keep them readable on both photos and white panels
 - Numbers that change every second: `font-variant-numeric: tabular-nums` so they don't wobble
 - Shadows and borders on the warm palette: `rgba($deep-forest, …)`, not black, which looks grey and dirty
+- QR codes: dark modules on a pure white tile (best contrast for phone cameras); recolour the rqrcode SVG with `path { fill: $deep-forest; }`
 - **z-index:** values are spread across files today (999, 1000, 1001, 1050, 9999). A named Sass scale is planned (v1.2); until then, check `git grep -n "z-index"` before adding one
 - **iOS status bar blur:** iOS blurs content scrolling under the status bar unless a fixed element touches the top edge. The `.status-bar-background` strip in the layout does that on every page. Tested on iPhone 13 (installed app): it needs at least 5px of height and must be painted (`transparent` brings the blur back), but `rgba($warm-porcelain, 0.01)` is enough, so it's invisible and needs no colour per page. Don't delete the "empty" div
 
@@ -75,19 +89,20 @@
 
 - **`flash`** dismisses an element: after `data-flash-timeout-value` ms (0 = never), it adds the class passed in `data-flash-dismissing-class`, waits 300 ms, then removes the element. Used by `.flash` (`flash--dismissing`) and `.hidden-notice` (`hidden-notice--dismissing`, 6000 ms). The class is **required**: with the classes API, reading a class the HTML didn't pass throws an error
 - **`swipe-dots`** marks the current panel's dot, with the `active` class passed in
+- **`clock`** writes the local time (`9:41` style, `Intl.DateTimeFormat`) into its `time` target and refreshes it. Used by the device frame's status bar
 
 ## Colours
 
 | Variable | Hex | Use |
 |---|---|---|
-| `$deep-forest` | #25483E | Main text, selected states, secondary buttons, Jump phase fill, the hidden notice |
+| `$deep-forest` | #25483E | Main text, selected states, secondary buttons, Jump phase fill, the hidden notice, the QR code |
 | `$warm-porcelain` | #F7F5EF | Page background, text on Forest |
 | `$warm-orange` | #F27C45 | Primary actions, progress, active difficulty |
 | `$golden-yellow` | #F4CF45 | Fundamentals (always included), Rest phase fill, rest blocks, Undo on Forest |
 | `$dusty-lilac` | #AAA3AB | Surfaces, borders, tracks. **Never for text** (2.3:1 on Porcelain) |
 | `$smoky-mauve` | #6B636D | Secondary text, inactive tabs, "Only me" (5.3:1 on Porcelain) |
 | `$deep-brick` | #A6382B | **Errors only**: invalid field borders and error messages (6:1 on Porcelain). Always paired with an icon or text, never colour alone |
-| `$mist` | #E4E0E5 | Secondary text on Forest (hero labels, description) |
+| `$mist` | #E4E0E5 | Secondary text on Forest (hero labels, description), the desktop stage background |
 
 Forest text on Orange only at 18.66px bold or larger (3.7:1, large text only).
 
@@ -125,6 +140,8 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 | `.like-button` | `__icon` (22px thumb), `__count`, `__burst`, `__dot` (direction from `--x` / `--y`). Rendered by `shared_workouts/_like_button` (locals: `shared_workout`, optional `popping`) | `--liked`, `--popping` (pop, tilt and dot burst on arrival) |
 | `.post-visibility` | The `<details>` dropdown, `id` from `dom_id(shared_workout, :visibility)`. `__trigger` (the `summary`: outlined, 11px like the pills), `__icon` (`fa-users` / `fa-user`, `fa-fw`), `__label` ("On feed" / "Only me"), `__chevron` (rotates when `[open]`), `__menu` (opens upwards), `__option` (`--current`: the ticked one, a `span`), `__option-form` (the `button_to` form), `__check`. Rendered by `shared_workouts/_post_visibility` (local: `shared_workout`), on Progress rows and your own feed posts | `--hidden` (Mauve, "Only me") |
 | `.hidden-notice` | `__icon`, `__content`, `__text`, `__hint`, `__form`, `__undo` (yellow, underlined, 44px target). Same `id` as the feed post it replaces (`dom_id(shared_workout)`). `role="status"`. Fades in on arrival; the `flash` controller fades and collapses it after 6 s. Rendered by `shared_workouts/_hidden_notice` | `--dismissing` (opacity, `max-height` and padding to 0) |
+| `.device-frame` | A CSS-drawn iPhone 18 Pro around an iframe. Measurements as Sass variables at the top of the file (screen 402×874, radius 62, bezel 11, status bar 62, island 95×36.67). `__screen` (the rounded screen, a flex column), `__status-bar` (3-column grid: time, island, icons; `aria-hidden`), `__time` (system font, `clock` controller), `__island`, `__icons` (inline SVG signal, Wi-Fi, battery), `__icon`, `__app` (the iframe, fills the rest). `box-sizing: content-box` so the bezel sits outside the screen. Reads `--device-scale` from its page (`scale` + negative `margin-bottom`). Rendered by `shared/_device_frame` (local: `src`) | |
+| `.install-steps` | One platform's install guide: `__name`, `__list` (an `<ol>`), `__step`, `__number` (Forest circle, `aria-hidden`: the `<ol>` already numbers for screen readers). Rendered by `shared/_install_steps` (locals: `name`, `steps`). Used on the desktop stage; the iPhone guide sheet (#175) reuses it | |
 | `.range-switch` | `__option` | `__option--active` |
 | `.liquid-navbar` | `__bar` (the glass pill), `__link` (one tab: icon above label), `__icon` (Font Awesome, or the S symbol SVG on Train), `__label` | `__link--active` |
 
@@ -133,6 +150,7 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 | Block | Page |
 |---|---|
 | `.landing` (`__blob` with `--lilac` / `--yellow`, `__hero`, `__title`, `__tagline`, `__actions`) | Logged-out home (hides the header via `content_for :hide_header`, full width via `content_for :bleed`) |
+| `.stage` (`__blob` (`--mist`, `--yellow`, positioned from the page centre), `__intro`, `__brand`, `__title` (fluid with `clamp`), `__text`, `__demo`, `__demo-label`, `__demo-login`, `__device`, `__aside`, `__qr` (white tile, rqrcode SVG), `__heading`, `__platforms` (two `install-steps` side by side)). Three columns (intro, phone, aside); below 1280px wide, two columns with `grid-template-areas` (intro and a compact aside on the left, the phone spanning both rows on the right). Sets `--device-scale` by window height (1, 0.9, 0.8, 0.7) | Desktop stage (`/stage`, its own `stage` layout: no header, navbar or flash). Large screens with a mouse are sent here by a script in `application.html.erb`'s head, unless already inside the iframe |
 | `.workout-builder` (`__header`, `__title`, `__subtitle`, `__form`, `__section`, `__section-title`, `__note`) | Train form |
 | `.generated-workout` (`__hero`, `__blob`, `__chips`, `__title`, `__stats`, `__stat`, `__stat-value` (`--level`), `__stat-number`, `__stat-unit`, `__stat-label`, `__description`, `__exercises`) | Generated workout |
 | `.workout-state` | Generating and generation failed |
