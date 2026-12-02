@@ -1,0 +1,66 @@
+// Measurements: based on the values from the Figma iPhone 18 Pro frame
+$device-screen-width: 402px;
+$device-screen-height: 874px;
+$device-screen-radius: 62px;
+$device-bezel: 11px;
+$device-status-bar-height: 62px;
+$device-island-width: 95px;
+$device-island-height: 36.67px;
+
+.device-frame {
+  box-sizing: content-box;
+  width: $device-screen-width;
+  height: $device-screen-height;
+  padding: $device-bezel;
+  border-radius: $device-screen-radius + $device-bezel;
+  background: #1c1c1e;
+  box-shadow:
+    inset 0 0 0 2px #3a3a3c,
+    0 30px 60px rgba($deep-forest, 0.25);
+
+  &__screen {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: $device-screen-radius;
+    background: $warm-porcelain;
+  }
+
+  &__status-bar {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr $device-island-width 1fr;
+    align-items: center;
+    justify-items: center;
+    height: $device-status-bar-height;
+    color: #000;
+  }
+
+  &__time {
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__island {
+    width: $device-island-width;
+    height: $device-island-height;
+    border-radius: 999px;
+    background: #000;
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__app {
+    flex: 1;
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+}
