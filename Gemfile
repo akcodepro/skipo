@@ -50,7 +50,7 @@ gem "sassc-rails"
 
 gem "cloudinary"
 gem "ruby_llm"
-gem "ruby-vips"
+gem "ruby-vips", require: false
 
 gem "rqrcode"
 
