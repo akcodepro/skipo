@@ -4,8 +4,19 @@
   <ol class="install-steps__list">
     <% steps.each_with_index do |step, index| %>
       <li class="install-steps__step">
-        <span class="install-steps__number" aria-hidden="true"><%= index + 1 %></span>
-        <%= step %>
+        <span class="install-steps__number" aria-hidden="true">
+          <%= index + 1 %>
+        </span>
+
+        <span class="install-steps__icon" aria-hidden="true">
+          <% if step[:icon].present? %>
+            <i class="<%= step[:icon] %>"></i>
+          <% end %>
+        </span>
+
+        <span class="install-steps__label">
+          <%= step[:label] %>
+        </span>
       </li>
     <% end %>
   </ol>
