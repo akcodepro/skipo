@@ -3,7 +3,7 @@ class WorkoutGenerator
 
   MAX_ADJUSTMENT = 0.2
 
-  MODEL = "mistral-small-latest"
+  MODEL = ENV.fetch("MISTRAL_MODEL", "mistral-small-2603")
   PROVIDER = :mistral
 
   INSTRUCTIONS = <<~PROMPT
