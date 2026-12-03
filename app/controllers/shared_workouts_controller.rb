@@ -19,7 +19,10 @@ class SharedWorkoutsController < ApplicationController
   end
 
   def create
-    @shared_workout = SharedWorkout.new(shared_workout_params.merge(user: current_user, workout_session: @workout_session))
+    attributes = shared_workout_params
+    attributes = attributes.except(:photo) if current_user.demo?
+
+    @shared_workout = SharedWorkout.new(attributes.merge(user: current_user, workout_session: @workout_session))
 
     if @shared_workout.save
       redirect_to shared_workouts_path, notice: "Shared to the feed."
