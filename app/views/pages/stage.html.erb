@@ -43,22 +43,31 @@
     </div>
 
     <h2 class="stage__heading">
-      Made for your phone
+      Take SKIPO with you
     </h2>
 
     <p class="stage__text">
-      Scan to open SKIPO there, then add it to your home screen.
-      It works like a real app, no store needed.
+      Scan to open SKIPO on your phone and add it to your Home Screen. No app store needed.
     </p>
 
     <div class="stage__platforms">
       <%= render "shared/install_steps",
         name: "iPhone (Safari)",
-        steps: [ "Tap Share in the toolbar", "Choose Add to Home Screen", "Tap Add, top right" ] %>
+        steps: [
+          { icon: "fa-solid fa-bars", label: "Menu" },
+          { icon: "fa-solid fa-arrow-up-from-bracket", label: "Share" },
+          { icon: "fa-solid fa-chevron-down", label: "View More" },
+          { icon: "fa-regular fa-square-plus", label: "Add to Home Screen" },
+          { icon: nil, label: "Add (top right)" }
+        ] %>
 
       <%= render "shared/install_steps",
         name: "Android (Chrome)",
-        steps: [ "Open Chrome's ⋮ menu", "Tap Install app or Add to Home screen", "Confirm with Install" ] %>
+        steps: [
+          { icon: "fa-solid fa-ellipsis-vertical", label: "Menu" },
+          { icon: "fa-solid fa-download", label: "Install app / Add to Home screen" },
+          { icon: nil, label: "Install" }
+        ] %>
     </div>
 
   </aside>
