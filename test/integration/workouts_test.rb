@@ -126,7 +126,7 @@ class WorkoutsTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_workout_path
   end
-  
+
   private
     def create_other_user
       User.create!(
