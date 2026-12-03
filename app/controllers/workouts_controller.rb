@@ -1,4 +1,13 @@
 class WorkoutsController < ApplicationController
+  rate_limit  to: 10, within: 24.hours,
+              only: :create,
+              with: -> {
+                redirect_back(
+                  fallback_location: new_workout_path,
+                  alert: "Easy, tiger! You've reached today's generation limit. Please try again tomorrow."
+                )
+              }
+
   CHOICE_FIELDS = %i[ difficulty requested_duration_seconds focus ].freeze
   def new
     @workout = Workout.new(difficulty: 2)

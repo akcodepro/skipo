@@ -127,6 +127,19 @@ class WorkoutsTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_workout_path
   end
 
+  test "the 11th generation in a day is turned away" do
+    params = { workout: { requested_duration_seconds: 600, focus: [ "fundamentals" ], difficulty: 2 } }
+
+    10.times { post workouts_path, params: params }
+
+    assert_no_enqueued_jobs do
+      post workouts_path, params: params
+    end
+
+    assert_redirected_to new_workout_path
+    assert_not_nil flash[:alert]
+  end
+
   private
     def create_other_user
       User.create!(
