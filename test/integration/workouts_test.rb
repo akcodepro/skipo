@@ -96,6 +96,37 @@ class WorkoutsTest < ActionDispatch::IntegrationTest
     assert_select ".resume-banner", count: 0
   end
 
+    test "a duration that isn't offered enqueues nothing" do
+    assert_no_enqueued_jobs do
+      post workouts_path, params: {
+        workout: { requested_duration_seconds: 42, focus: [ "fundamentals" ], difficulty: 2 }
+      }
+    end
+
+    assert_redirected_to new_workout_path
+    assert_not_nil flash[:alert]
+  end
+
+  test "a difficulty that doesn't exist enqueues nothing" do
+    assert_no_enqueued_jobs do
+      post workouts_path, params: {
+        workout: { requested_duration_seconds: 600, focus: [ "fundamentals" ], difficulty: 9 }
+      }
+    end
+
+    assert_redirected_to new_workout_path
+  end
+
+  test "a focus that doesn't exist enqueues nothing" do
+    assert_no_enqueued_jobs do
+      post workouts_path, params: {
+        workout: { requested_duration_seconds: 600, focus: [ "backflips" ], difficulty: 2 }
+      }
+    end
+
+    assert_redirected_to new_workout_path
+  end
+
   private
     def create_other_user
       User.create!(
