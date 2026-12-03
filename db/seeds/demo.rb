@@ -6,7 +6,8 @@ demo_user = User.find_or_initialize_by(email: "jumper@example.com")
 
 demo_user.assign_attributes(
   display_name: "Jamie",
-  password: "letsjump"
+  password: "letsjump",
+  demo: true
 )
 demo_user.save!
 
