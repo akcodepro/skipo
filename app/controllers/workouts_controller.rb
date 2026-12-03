@@ -1,4 +1,5 @@
 class WorkoutsController < ApplicationController
+  CHOICE_FIELDS = %i[ difficulty requested_duration_seconds focus ].freeze
   def new
     @workout = Workout.new(difficulty: 2)
     @resumable_session = current_user.workout_sessions.resumable.order(started_at: :desc).first
@@ -10,6 +11,10 @@ class WorkoutsController < ApplicationController
     difficulty = choices[:difficulty].to_i
     focus = choices[:focus].compact_blank.presence || [ "fundamentals" ]
     requested_duration_seconds = choices[:requested_duration_seconds].to_i
+
+    unless valid_choices?(difficulty: difficulty, focus: focus, requested_duration_seconds: requested_duration_seconds)
+      return redirect_to new_workout_path, alert: "Those choices didn't look right. Have another go?"
+    end
 
     GenerateWorkoutJob.perform_later(
       difficulty: difficulty,
@@ -32,5 +37,11 @@ class WorkoutsController < ApplicationController
   private
     def workout_params
       params.expect(workout: [ :difficulty, :requested_duration_seconds, focus: [] ])
+    end
+
+    def valid_choices?(**choices)
+      workout = Workout.new(**choices)
+      workout.valid?
+      !workout.errors.attribute_names.intersect?(CHOICE_FIELDS)
     end
 end
