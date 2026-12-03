@@ -1,5 +1,5 @@
 // https://dbdiagram.io/d
-// SKIPO V1 data model: current db/schema.rb plus the changes decided in #7, #8, #10 and #11.
+// SKIPO data model, mirrors db/schema.rb.
 // db/schema.rb is the source of truth for what is actually in the database.
 // Active Storage tables (profile photos, workout photos) are managed by Rails and not shown here.
 
@@ -23,6 +23,7 @@ Table users {
 
   display_name varchar(100) [not null]
   username varchar(50) [unique]
+  demo boolean [not null, default: false, note: "Demo account: no account changes, no photo uploads (#197)"]
 
   created_at timestamp [not null]
   updated_at timestamp [not null]
