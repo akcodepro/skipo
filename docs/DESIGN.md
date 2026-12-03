@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.13
+**Version:** 0.14
 **Status:** Exploratory
 
 ## Product
@@ -251,7 +251,7 @@ SKIPO is made for phones, but recruiters open it on a laptop. On large screens w
 - **Who sees it:** screens at least 1024px wide, with a precise pointer and hover (a mouse). Phones and iPads never do. A script at the top of every app page sends those visitors to `/stage`, unless the page is already inside the stage's frame
 - **Middle:** a CSS-drawn iPhone 18 Pro (402×874 screen, island, status bar with the visitor's local time, signal, Wi-Fi and battery drawn as small SVGs). The real app runs inside it, in an iframe, so it behaves exactly as on a phone: mobile layout, fixed navbar and sheets kept inside the frame, login included
 - **Left:** the SKIPO wordmark, a headline ("Jump rope workouts, built around what you want to train."), a short intro, and a card with the demo login (Jamie) so visitors can try it right there
-- **Right:** a QR code to the live app ("Made for your phone"), and two small install guides side by side, iPhone (Safari) and Android (Chrome), so someone who scanned can follow the steps on their phone
+- **Right:** a QR code to the live app ("Take SKIPO with you"), and two small install guides side by side, iPhone (Safari) and Android (Chrome), so someone who scanned can follow the steps on their phone
 - **Background:** Mist, with two soft blobs (Forest-tinted and pale yellow) peeking out from behind the phone
 - **Small windows:** the phone scales down with the window height (1, 0.9, 0.8, 0.7) without changing the app's size inside. Below 1280px wide, the stage drops to two columns: intro and a compact QR block on the left, the phone on the right
 - **Later:** deep links (opening `/feed` on a laptop currently starts the frame at home); the same frame for README screenshots and the showcase GIF
@@ -262,7 +262,7 @@ Friends who tried SKIPO stayed in the browser and didn't know it could live on t
 
 - **Header link:** "Install" in Mauve next to the SKIPO wordmark. A gentle pulse (Mauve and Forest) two or three times on the first load, then still; never a constant animation. Hidden when SKIPO already runs as an installed app
 - **Android / Chrome:** the link opens the browser's own install dialog (`beforeinstallprompt`)
-- **iPhone / Safari:** no install button is possible, so the link opens a short guide sheet: Share, Add to Home Screen, Add (the `install-steps` component, shared with the desktop stage)
+- **iPhone / Safari:** Menu, Share, View More, Add to Home Screen, Add. Checked on a real iPhone (iOS 26, compact tab bar), one icon per step. Android not yet checked on a real phone.
 - **Landing and login:** a quiet hint, "Best as an app: add SKIPO to your home screen", a link on phones
 - **No post-workout prompt:** dropped as too pushy
 

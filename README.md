@@ -37,6 +37,7 @@ Every jump rope app I tried was a Tabata timer with a rope icon. I wanted workou
 - **Plan vs attempt.** A `Workout` is the generated plan, a `WorkoutSession` is one attempt at it. Failed generations never touch the database. Data model: [schema.dbml](docs/schema.dbml), [DB.md](docs/DB.md).
 - **CI on every PR:** RuboCop, Brakeman, bundler-audit, importmap audit, the test suite (Minitest) and a fresh seed run.
 - **One branch and PR per card,** BEM for SCSS ([CSS.md](docs/CSS.md)). Product and design docs live in [docs/](docs).
+- **Safe to leave public.** Choices are validated before any AI call, generation is rate-limited per IP, the demo account can't be changed, and the Mistral model version is pinned.
 
 ## Stack
 
@@ -44,7 +45,7 @@ Rails 8.1, PostgreSQL, Devise, Turbo, Stimulus, Sass with Bootstrap, importmap, 
 
 ## Run it locally
 
-Requires Ruby 3.3.14, PostgreSQL and a Mistral API key.
+Requires Ruby 3.3.14, PostgreSQL and a Mistral API key. `MISTRAL_MODEL` is optional (it defaults to the pinned version)
 
 ```bash
 git clone https://github.com/akcodepro/skipo.git

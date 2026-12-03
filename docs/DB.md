@@ -1,6 +1,6 @@
 # SKIPO: Database
 
-**Version:** 0.3
+**Version:** 0.4
 **Status:** Draft
 
 ## Purpose
@@ -36,6 +36,9 @@ Represents a SKIPO user and their profile.
 - username
 - created_at
 - updated_at
+- demo
+
+demo marks the public demo account (Jamie, set by the seeds). Account changes and photo uploads are blocked for it.
 
 **Attachments**
 
