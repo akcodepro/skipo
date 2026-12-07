@@ -25,6 +25,8 @@ class WorkoutsController < ApplicationController
       return redirect_to new_workout_path, alert: "Those choices didn't look right. Have another go?"
     end
 
+    GenerationStatus.generating(current_user)
+
     GenerateWorkoutJob.perform_later(
       difficulty: difficulty,
       focus: focus,
