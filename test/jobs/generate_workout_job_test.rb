@@ -26,17 +26,35 @@ class GenerateWorkoutJobTest < ActiveJob::TestCase
     end
 
     fake_generator.verify
+
+    assert_equal({ status: "ready", workout_id: @workout.id }, GenerationStatus.read(@user))
   end
 
-  test "broadcasts a failure message when retries run out" do
+  test "marks the generation as failed and broadcasts once when retries run out" do
     WorkoutGenerator.stub(:new, ->(**) { raise WorkoutGenerator::GenerationError, "AI failed" }) do
       assert_turbo_stream_broadcasts [ @user, :workout_generation ], count: 1 do
         perform_enqueued_jobs do
-          GenerateWorkoutJob.perform_later(
-            user: @user, focus: [ "footwork" ], difficulty: 2, requested_duration_seconds: 600
-          )
+          assert_raises(WorkoutGenerator::GenerationError) do
+            GenerateWorkoutJob.perform_later(
+              user: @user, focus: [ "footwork" ], difficulty: 2, requested_duration_seconds: 600
+            )
+          end
         end
       end
     end
+
+    assert_equal "failed", GenerationStatus.read(@user)[:status]
+  end
+
+  test "marks the generation as failed on any unexpected error, without retrying" do
+    WorkoutGenerator.stub(:new, ->(**) { raise KeyError, "bad duration" }) do
+      assert_turbo_stream_broadcasts [ @user, :workout_generation ], count: 1 do
+        GenerateWorkoutJob.perform_now(
+          user: @user, focus: [ "footwork" ], difficulty: 2, requested_duration_seconds: 42
+        )
+      end
+    end
+
+    assert_equal "failed", GenerationStatus.read(@user)[:status]
   end
 end

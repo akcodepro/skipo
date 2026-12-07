@@ -25,6 +25,8 @@ class WorkoutsController < ApplicationController
       return redirect_to new_workout_path, alert: "Those choices didn't look right. Have another go?"
     end
 
+    GenerationStatus.generating(current_user)
+
     GenerateWorkoutJob.perform_later(
       difficulty: difficulty,
       focus: focus,
@@ -41,6 +43,12 @@ class WorkoutsController < ApplicationController
   end
 
   def generating
+    status = GenerationStatus.read(current_user)
+
+    return redirect_to new_workout_path if status.nil?
+    return redirect_to workout_path(status[:workout_id]) if status[:status] == "ready"
+
+    @failed = status[:status] == "failed"
   end
 
   private

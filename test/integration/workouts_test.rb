@@ -140,6 +140,47 @@ class WorkoutsTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:alert]
   end
 
+  test "starting a generation marks it as generating" do
+    post workouts_path, params: {
+      workout: { requested_duration_seconds: 600, focus: [ "fundamentals" ], difficulty: 2 }
+    }
+
+    assert_equal "generating", GenerationStatus.read(@user)[:status]
+  end
+
+  test "the loading screen sends you to the Train form when nothing is generating" do
+    get generating_workouts_path
+
+    assert_redirected_to new_workout_path
+  end
+
+  test "the loading screen sends you to the workout once it is ready" do
+    GenerationStatus.ready(@user, @workout)
+
+    get generating_workouts_path
+
+    assert_redirected_to workout_path(@workout)
+  end
+
+  test "the loading screen shows the failure after a failed generation" do
+    GenerationStatus.failed(@user)
+
+    get generating_workouts_path
+
+    assert_response :success
+    assert_select ".workout-state--error"
+  end
+
+  test "the loading screen shows the spinner without the navbar while generating" do
+    GenerationStatus.generating(@user)
+
+    get generating_workouts_path
+
+    assert_response :success
+    assert_select ".workout-state__indicator"
+    assert_select ".liquid-navbar", count: 0
+  end
+
   private
     def create_other_user
       User.create!(

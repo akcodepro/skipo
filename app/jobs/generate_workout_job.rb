@@ -1,7 +1,12 @@
 class GenerateWorkoutJob < ApplicationJob
   queue_as :default
-  retry_on WorkoutGenerator::GenerationError, attempts: 2 do | job, error |
+
+  after_discard do |job, error|
     user = job.arguments.first[:user]
+
+    GenerationStatus.failed(user)
+
+    Rails.logger.error("GenerateWorkoutJob failed for user #{user.id}: #{error.class}: #{error.message}")
 
     Turbo::StreamsChannel.broadcast_replace_to(
       [ user, :workout_generation ],
@@ -10,8 +15,19 @@ class GenerateWorkoutJob < ApplicationJob
     )
   end
 
+  discard_on StandardError
+
+  retry_on WorkoutGenerator::GenerationError, attempts: 2
+
   def perform(user:, focus:, difficulty:, requested_duration_seconds:)
-    workout = WorkoutGenerator.new(user: user, focus: focus, difficulty: difficulty, requested_duration_seconds: requested_duration_seconds).call
+    workout = WorkoutGenerator.new(
+      user: user,
+      focus: focus,
+      difficulty: difficulty,
+      requested_duration_seconds: requested_duration_seconds
+    ).call
+
+    GenerationStatus.ready(user, workout)
 
     Turbo::StreamsChannel.broadcast_replace_to(
       [ user, :workout_generation ],
