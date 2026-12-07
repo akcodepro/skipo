@@ -8,10 +8,8 @@ class GenerateWorkoutJob < ApplicationJob
 
     Rails.logger.error("GenerateWorkoutJob failed for user #{user.id}: #{error.class}: #{error.message}")
 
-    Turbo::StreamsChannel.broadcast_replace_to(
-      [ user, :workout_generation ],
-      target: "workout_generation",
-      partial: "workouts/generation_failed"
+    Turbo::StreamsChannel.broadcast_refresh_to(
+      [ user, :workout_generation ]
     )
   end
 
@@ -29,11 +27,8 @@ class GenerateWorkoutJob < ApplicationJob
 
     GenerationStatus.ready(user, workout)
 
-    Turbo::StreamsChannel.broadcast_replace_to(
-      [ user, :workout_generation ],
-      target: "workout_generation",
-      partial: "workouts/generated",
-      locals: { workout: workout }
+    Turbo::StreamsChannel.broadcast_refresh_to(
+      [ user, :workout_generation ]
     )
   end
 end
