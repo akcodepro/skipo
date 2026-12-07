@@ -28,7 +28,7 @@ Every jump rope app I tried was a Tabata timer with a rope icon. I wanted workou
 1. **Ruby builds the frame.** Before the LLM is called, Ruby picks the allowed exercises (focus, Fundamentals, difficulty), the number of moves and the acceptable duration range. Early versions came back up to 40% off the requested length.
 2. **The schema limits the output.** Exercise names are an enum of the candidates, so the model can't invent "Criss-Crosses" when the library says "Criss-Cross".
 3. **Ruby repairs, then validates.** Timings within 20% get scaled back into range; anything worse, or a workout breaking the rules, is rejected.
-4. **A background job runs it** (Solid Queue), retries once, and a Turbo Stream swaps the loading screen for the result or an error.
+4. **A background job runs it** (Solid Queue) and retries once on an AI error. The job records its status (generating, ready or failed) in the cache for ten minutes, so the loading screen can recover after a refresh or a dropped connection. A Turbo Stream swaps the screen live when you're watching. Any other error fails straight away, so nobody waits on a spinner forever.
 
 ## Engineering decisions
 
