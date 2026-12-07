@@ -43,6 +43,12 @@ class WorkoutsController < ApplicationController
   end
 
   def generating
+    status = GenerationStatus.read(current_user)
+
+    return redirect_to new_workout_path if status.nil?
+    return redirect_to workout_path(status[:workout_id]) if status[:status] == "ready"
+
+    @failed = status[:status] == "failed"
   end
 
   private
