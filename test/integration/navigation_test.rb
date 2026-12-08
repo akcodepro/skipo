@@ -23,4 +23,17 @@ class NavigationTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".liquid-navbar__link--active", text: "Train"
   end
+
+  test "visitors see the install hint on the landing page" do
+    get root_path
+
+    assert_select "[data-controller='install sheet'] button", text: /Best as an app/
+  end
+
+  test "logged-in users see the Install button in the header" do
+    sign_in @user
+    get new_workout_path
+
+    assert_select ".app-header__install", text: "Install"
+  end
 end
