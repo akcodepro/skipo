@@ -36,8 +36,7 @@
     <meta name="twitter:description" content="<%= description %>">
     <meta name="twitter:image" content="<%= og_image %>">
 
-    <%# Desktop: send big screens with a mouse to the stage (/stage),
-                 unless this page is already inside its iframe %>
+    <%# Desktop: send big screens with a mouse to the stage (/stage), unless this page is already inside its iframe %>
     <script>
       if (
         window.self === window.top &&
@@ -48,6 +47,14 @@
       ) {
         window.location.replace("/stage");
       }
+    </script>
+
+    <%# Android/Chrome: keep the install offer for Install button. Inline, so it's listening before Chrome fires it (modules load later) %>
+    <script>
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault()
+        window.skipoInstallPrompt = event
+      })
     </script>
 
     <%# Stylesheets and JavaScript %>

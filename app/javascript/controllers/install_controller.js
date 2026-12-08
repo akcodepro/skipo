@@ -1,6 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static targets = [ "iphone", "android" ]
+
   connect() {
     if (this.installed) this.element.hidden = true
 
@@ -30,6 +32,10 @@ export default class extends Controller {
       window.skipoInstallPrompt = null
       this.element.hidden = true
     } else {
+      const android = /android/i.test(navigator.userAgent)
+      this.iphoneTarget.hidden = android
+      this.androidTarget.hidden = !android
+
       this.dispatch("guide")
     }
   }

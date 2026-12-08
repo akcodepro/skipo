@@ -32,9 +32,17 @@
         Add SKIPO to your Home Screen
       </h2>
 
-      <%= render "shared/install_steps",
-                  name: "iPhone (Safari)",
-                  steps: iphone_install_steps %>
+      <div data-install-target="iphone" hidden>
+        <%= render "shared/install_steps",
+          name: "iPhone (Safari)",
+          steps: iphone_install_steps %>
+      </div>
+
+      <div data-install-target="android" hidden>
+        <%= render "shared/install_steps",
+          name: "Android (Chrome)",
+          steps: android_install_steps %>
+      </div>
     </div>
   </dialog>
 </div>
