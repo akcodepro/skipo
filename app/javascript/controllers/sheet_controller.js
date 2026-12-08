@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["dialog"]
+  static targets = ["dialog", "frame"]
 
   open() {
     if (!this.dialogTarget.open) {
@@ -11,8 +11,10 @@ export default class extends Controller {
 
   close() {
     this.dialogTarget.close()
-    this.frameTarget.innerHTML = ""
-    this.frameTarget.removeAttribute("src")
+    if (this.hasFrameTarget) {
+      this.frameTarget.innerHTML = ""
+      this.frameTarget.removeAttribute("src")
+    }
   }
 
   closeOnBackdrop(event) {

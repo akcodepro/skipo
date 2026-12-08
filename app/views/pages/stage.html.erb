@@ -53,23 +53,11 @@
     <div class="stage__platforms">
       <%= render "shared/install_steps",
         name: "iPhone (Safari)",
-        steps: [
-          { icon: "fa-solid fa-bars", label: "Menu" },
-          { icon: "fa-solid fa-arrow-up-from-bracket", label: "Share" },
-          { icon: "fa-solid fa-chevron-down", label: "View More" },
-          { icon: "fa-regular fa-square-plus", label: "Add to Home Screen" },
-          { icon: nil, label: "Add (top right)" }
-        ] %>
+        steps: iphone_install_steps %>
 
       <%= render "shared/install_steps",
         name: "Android (Chrome)",
-        steps: [
-          { icon: "fa-solid fa-ellipsis-vertical", label: "Menu" },
-          { icon: "fa-solid fa-download", label: "Install app / Add to Home screen" },
-          { icon: nil, label: "Install" }
-        ] %>
+        steps: android_install_steps %>
     </div>
-
   </aside>
-
 </div>

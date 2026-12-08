@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.14
+**Version:** 0.15
 **Status:** Exploratory
 
 ## Product
@@ -256,15 +256,16 @@ SKIPO is made for phones, but recruiters open it on a laptop. On large screens w
 - **Small windows:** the phone scales down with the window height (1, 0.9, 0.8, 0.7) without changing the app's size inside. Below 1280px wide, the stage drops to two columns: intro and a compact QR block on the left, the phone on the right
 - **Later:** deep links (opening `/feed` on a laptop currently starts the frame at home); the same frame for README screenshots and the showcase GIF
 
-### Installing SKIPO (planned, #175, US-28)
+### Installing SKIPO (decided and shipped December 2026, #175, US-28)
 
 Friends who tried SKIPO stayed in the browser and didn't know it could live on the home screen. Installation should be easy to find without interrupting workouts.
 
-- **Header link:** "Install" in Mauve next to the SKIPO wordmark. A gentle pulse (Mauve and Forest) two or three times on the first load, then still; never a constant animation. Hidden when SKIPO already runs as an installed app
-- **Android / Chrome:** the link opens the browser's own install dialog (`beforeinstallprompt`)
-- **iPhone / Safari:** Menu, Share, View More, Add to Home Screen, Add. Checked on a real iPhone (iOS 26, compact tab bar), one icon per step. Android not yet checked on a real phone.
-- **Landing and login:** a quiet hint, "Best as an app: add SKIPO to your home screen", a link on phones
+- **Header button:** "Install" in Smoky Mauve next to the SKIPO wordmark, with a soft shine sweeping across the word every 8 seconds (porcelain and lilac on the inverse header). It replaced the planned pulse, which played unseen under the sign-in flash; the goal is getting SKIPO onto home screens. Respects reduced motion. Hidden when SKIPO already runs as an installed app
+- **Android / Chrome:** the button opens the browser's own install dialog (`beforeinstallprompt`, caught early in `application.js`)
+- **iPhone / Safari:** no install button is possible, so the button opens a guide sheet: Menu, Share, View More, Add to Home Screen, Add (the `install-steps` component, shared with the desktop stage). Checked on a real iPhone (iOS 26, compact tab bar). Android steps not yet checked on a real phone
+- **Landing page:** a quiet underlined hint under the buttons, "Best as an app: add SKIPO to your Home Screen", doing the same as the header button
 - **No post-workout prompt:** dropped as too pushy
+- **Later:** an Android user who dismisses Chrome's dialog sees the iPhone guide on the next tap
 
 ---
 
@@ -521,7 +522,7 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Feed: full width with bands between posts, one post structure, fixed-height media (photo carousel or moves panel), avatar colour from the user's id, thumb like in orange with a pop, tilt and burst on release. Browse only in V1
 - Posts are hidden, never deleted: an "On feed / Only me" dropdown (`fa-users` / `fa-user`) on your own posts, in the Feed and on Progress; hiding from the Feed shows an Undo notice that fades
 - Laptops and desktops get the desktop stage: the real app in a CSS-drawn phone frame, an intro with the demo login, and a QR code with install steps
-- Installing SKIPO: a quiet "Install" link in the header and a hint on the landing page; no post-workout prompt
+- Installing SKIPO: an "Install" button with a shine in the header and a hint on the landing page, both opening Chrome's dialog or an iPhone guide sheet; no post-workout prompt
 
 ---
 

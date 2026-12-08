@@ -1,8 +1,12 @@
 <%# locals: (inverse: false, signed_in: user_signed_in?) -%>
 <header class="<%= class_names("app-header", "app-header--inverse" => inverse) %>">
-  <%= link_to root_path, class: "app-header__logo" do %>
-    <span>SKIPO</span>
-  <% end %>
+  <div class="app-header__brand">
+    <%= link_to root_path, class: "app-header__logo" do %>
+      <span>SKIPO</span>
+    <% end %>
+
+    <%= render "shared/install", label: "Install", button_class: "app-header__install" %>
+  </div>
 
   <% if signed_in %>
     <%= link_to "Log out",
