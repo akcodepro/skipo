@@ -5,45 +5,7 @@
       <span>SKIPO</span>
     <% end %>
 
-    <div
-      data-controller="install sheet"
-      data-action="install:guide->sheet#open"
-    >
-      <button
-        type="button"
-        class="app-header__install"
-        data-action="click->install#install"
-      >
-        Install
-      </button>
-
-      <dialog
-        class="sheet"
-        data-sheet-target="dialog"
-        data-action="click->sheet#closeOnBackdrop"
-      >
-        <span class="sheet__grabber" aria-hidden="true"></span>
-
-        <button
-          type="button"
-          class="sheet__close"
-          aria-label="Close"
-          data-action="click->sheet#close"
-        >
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-
-        <div class="install-guide">
-          <h2 class="install-guide__title">
-            Add SKIPO to your Home Screen
-          </h2>
-
-          <%= render "shared/install_steps",
-                      name: "iPhone (Safari)",
-                      steps: iphone_install_steps %>
-        </div>
-      </dialog>
-    </div>
+    <%= render "shared/install", label: "Install", button_class: "app-header__install" %>
   </div>
 
   <% if signed_in %>
