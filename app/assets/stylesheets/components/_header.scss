@@ -14,12 +14,26 @@
   &--inverse {
     padding-inline: 0;
     margin-inline: 0;
-    
+
     .app-header__logo,
-    .app-header__action {
+
+    .app-header__install {
       color: $warm-porcelain;
+
+      background-image: linear-gradient(
+        110deg,
+        $warm-porcelain 35%,
+        $dusty-lilac 50%,
+        $warm-porcelain 65%
+      );
     }
   }
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .app-header__logo {
@@ -34,4 +48,53 @@
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
+}
+
+.app-header__install {
+  border: 0;
+  background-color: transparent;
+  background-image: linear-gradient(
+    110deg,
+    $smoky-mauve 35%,
+    $mist 50%,
+    $smoky-mauve 65%
+  );
+  background-size: 250% 100%;
+  background-position: 100% center;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  animation: install-shine 8s ease-in-out infinite;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $smoky-mauve;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+@keyframes install-shine {
+  0%        { background-position: 100% center; }
+  20%, 100% { background-position: 0% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header__install {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .app-header__install { -webkit-text-fill-color: currentColor; }
 }
