@@ -1,6 +1,6 @@
 # SKIPO: CSS conventions
 
-**Version:** 0.7
+**Version:** 0.8
 
 ## Naming: BEM
 
@@ -84,12 +84,15 @@
 - QR codes: dark modules on a pure white tile (best contrast for phone cameras); recolour the rqrcode SVG with `path { fill: $deep-forest; }`
 - **z-index:** values are spread across files today (999, 1000, 1001, 1050, 9999). A named Sass scale is planned (v1.2); until then, check `git grep -n "z-index"` before adding one
 - **iOS status bar blur:** iOS blurs content scrolling under the status bar unless a fixed element touches the top edge. The `.status-bar-background` strip in the layout does that on every page. Tested on iPhone 13 (installed app): it needs at least 5px of height and must be painted (`transparent` brings the blur back), but `rgba($warm-porcelain, 0.01)` is enough, so it's invisible and needs no colour per page. Don't delete the "empty" div
+- **A comma list of selectors shares every declaration.** `.app-header__logo, .app-header__install { background-image: ... }` gave the logo the install shine as a solid box. One rule per job
+- **Text gradients** (`background-clip: text` with a transparent fill) vanish in Windows' high-contrast mode, which drops background images: add `@media (forced-colors: active) { -webkit-text-fill-color: currentColor; }`
 
 ## Stimulus: reusable controllers
 
 - **`flash`** dismisses an element: after `data-flash-timeout-value` ms (0 = never), it adds the class passed in `data-flash-dismissing-class`, waits 300 ms, then removes the element. Used by `.flash` (`flash--dismissing`) and `.hidden-notice` (`hidden-notice--dismissing`, 6000 ms). The class is **required**: with the classes API, reading a class the HTML didn't pass throws an error
 - **`swipe-dots`** marks the current panel's dot, with the `active` class passed in
 - **`clock`** writes the local time (`9:41` style, `Intl.DateTimeFormat`) into its `time` target and refreshes it. Used by the device frame's status bar
+- **`install`** hides its element when SKIPO runs as an installed app (`display-mode: standalone`, `navigator.standalone`) or after `appinstalled`. On tap, it shows Chrome's saved offer (`window.skipoInstallPrompt`, caught in `application.js` because Chrome fires it once, early) or dispatches `install:guide`, which opens the `sheet`. **`sheet`** has an optional `frame` target (`hasFrameTarget`), so it works without a Turbo frame
 
 ## Colours
 
@@ -119,7 +122,7 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 | `.screen` | | `--with-nav` (room above the navbar, plus the bottom safe area), `--bleed` (no max width or gutter) |
 | `.button` | | `--primary` (orange), `--secondary` (forest), `--text` (a quiet text button, e.g. Done), `--small`, `--block` (full width) |
 | `.pill` | `__icon`, `__dot` | `--outline` (follows the text colour, works on dark and light), `--fundamentals`, `--duration`, `--status` |
-| `.app-header` | `__logo`, `__action` | `--inverse` (porcelain on dark). Partial locals: `inverse`, `signed_in` |
+| `.app-header` | `__brand` (wraps the logo and the install button), `__logo`, `__action`, `__install` (text button with a shine: a gradient clipped to the text, `install-shine` every 8 s, a `forced-colors` fallback) | `--inverse` (porcelain on dark, porcelain and lilac shine). Partial locals: `inverse`, `signed_in` |
 | `.flash-stack` | | |
 | `.flash` | `__message`, `__close` | `--notice`, `--alert`, `--dismissing` (passed to the `flash` controller) |
 | `.timeline` | `__item`, `__move` (link that opens the sheet), `__dot`, `__name`, `__time`, `__chevron`, `__rest` | |
@@ -141,7 +144,7 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 | `.post-visibility` | The `<details>` dropdown, `id` from `dom_id(shared_workout, :visibility)`. `__trigger` (the `summary`: outlined, 11px like the pills), `__icon` (`fa-users` / `fa-user`, `fa-fw`), `__label` ("On feed" / "Only me"), `__chevron` (rotates when `[open]`), `__menu` (opens upwards), `__option` (`--current`: the ticked one, a `span`), `__option-form` (the `button_to` form), `__check`. Rendered by `shared_workouts/_post_visibility` (local: `shared_workout`), on Progress rows and your own feed posts | `--hidden` (Mauve, "Only me") |
 | `.hidden-notice` | `__icon`, `__content`, `__text`, `__hint`, `__form`, `__undo` (yellow, underlined, 44px target). Same `id` as the feed post it replaces (`dom_id(shared_workout)`). `role="status"`. Fades in on arrival; the `flash` controller fades and collapses it after 6 s. Rendered by `shared_workouts/_hidden_notice` | `--dismissing` (opacity, `max-height` and padding to 0) |
 | `.device-frame` | A CSS-drawn iPhone 18 Pro around an iframe. Measurements as Sass variables at the top of the file (screen 402×874, radius 62, bezel 11, status bar 62, island 95×36.67). `__screen` (the rounded screen, a flex column), `__status-bar` (3-column grid: time, island, icons; `aria-hidden`), `__time` (system font, `clock` controller), `__island`, `__icons` (inline SVG signal, Wi-Fi, battery), `__icon`, `__app` (the iframe, fills the rest). `box-sizing: content-box` so the bezel sits outside the screen. Reads `--device-scale` from its page (`scale` + negative `margin-bottom`). Rendered by `shared/_device_frame` (local: `src`) | |
-| `.install-steps` | One platform's install guide: `__name`, `__list` (an `<ol>`), `__step` (grid: number, icon, label), `__number` (Forest circle, `aria-hidden`: the `<ol>` already numbers for screen readers), `__icon` (fixed-width slot, empty when a step has no icon, so every label starts in the same column), `__label`. Rendered by `shared/_install_steps` (locals: `name`, `steps` as `{ icon:, label: }` hashes, `icon` holding the full Font Awesome classes or `nil`). Used on the desktop stage; the iPhone guide sheet (#175) reuses it | |
+| `.install-guide` | `__title`. The iPhone guide inside the install sheet. Rendered by `shared/_install` (locals: `label`, `button_class`), which holds the button and the `sheet` dialog, wired with `data-controller="install sheet"` | |
 | `.range-switch` | `__option` | `__option--active` |
 | `.liquid-navbar` | `__bar` (the glass pill), `__link` (one tab: icon above label), `__icon` (Font Awesome, or the S symbol SVG on Train), `__label` | `__link--active` |
 
@@ -149,7 +152,7 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 
 | Block | Page |
 |---|---|
-| `.landing` (`__blob` with `--lilac` / `--yellow`, `__hero`, `__title`, `__tagline`, `__actions`) | Logged-out home (hides the header via `content_for :hide_header`, full width via `content_for :bleed`) |
+| `.landing` (`__blob` with `--lilac` / `--yellow`, `__hero`, `__title`, `__tagline`, `__actions`, `__install` (the install hint)) | Logged-out home (hides the header via `content_for :hide_header`, full width via `content_for :bleed`) |
 | `.stage` (`__blob` (`--mist`, `--yellow`, positioned from the page centre), `__intro`, `__brand`, `__title` (fluid with `clamp`), `__text`, `__demo`, `__demo-label`, `__demo-login`, `__device`, `__aside`, `__qr` (white tile, rqrcode SVG), `__heading`, `__platforms` (two `install-steps` side by side)). Three columns (intro, phone, aside); below 1280px wide, two columns with `grid-template-areas` (intro and a compact aside on the left, the phone spanning both rows on the right). Sets `--device-scale` by window height (1, 0.9, 0.8, 0.7) | Desktop stage (`/stage`, its own `stage` layout: no header, navbar or flash). Large screens with a mouse are sent here by a script in `application.html.erb`'s head, unless already inside the iframe |
 | `.workout-builder` (`__header`, `__title`, `__subtitle`, `__form`, `__section`, `__section-title`, `__note`) | Train form |
 | `.generated-workout` (`__hero`, `__blob`, `__chips`, `__title`, `__stats`, `__stat`, `__stat-value` (`--level`), `__stat-number`, `__stat-unit`, `__stat-label`, `__description`, `__exercises`) | Generated workout |
