@@ -4,13 +4,6 @@ export default class extends Controller {
   connect() {
     if (this.installed) this.element.hidden = true
 
-    if (!sessionStorage.getItem("installPulsed")) {
-      this.element.classList.add("app-header__install--pulse")
-      sessionStorage.setItem("installPulsed", "true")
-    }
-
-
-
     this.handleAppInstalled = () => {
       this.element.hidden = true
     }
@@ -37,7 +30,7 @@ export default class extends Controller {
       window.skipoInstallPrompt = null
       this.element.hidden = true
     } else {
-      console.log("show the iPhone guide")
+      this.dispatch("guide")
     }
   }
 }

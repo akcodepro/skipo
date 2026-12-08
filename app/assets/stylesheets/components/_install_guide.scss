@@ -1,0 +1,15 @@
+.install-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+
+  &__title {
+    margin: 0;
+    padding-right: 48px;
+    font-family: $headers-font;
+    font-size: 24px;
+    font-weight: 700;
+    color: $deep-forest;
+  }
+}
