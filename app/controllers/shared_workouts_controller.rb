@@ -33,6 +33,7 @@ class SharedWorkoutsController < ApplicationController
 
   def update
     hidden = visibility_params[:hidden] == "true"
+    menu = params[:menu] == "true"
 
     if @shared_workout.update(hidden_at: hidden ? Time.current : nil)
       respond_to do |format|
@@ -41,7 +42,7 @@ class SharedWorkoutsController < ApplicationController
             turbo_stream.replace(
               helpers.dom_id(@shared_workout, :visibility),
               partial: "shared_workouts/post_visibility",
-              locals: { shared_workout: @shared_workout }
+              locals: { shared_workout: @shared_workout, menu: menu }
             ),
             turbo_stream.replace(
               helpers.dom_id(@shared_workout),

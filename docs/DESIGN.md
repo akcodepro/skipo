@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.15
+**Version:** 0.16
 **Status:** Exploratory
 
 ## Product
@@ -188,18 +188,20 @@ A community feed of workouts that users chose to share.
 
 The feed should feel like an extension of the workout experience rather than a separate social-media product. A sports app first: enough to see what others did and react to their effort, not every stat.
 
-Layout (decided November 2026, "Feed D" on the canvas):
+Layout (decided November 2026, "Feed D" on the canvas; reworked December 2026, "Feed post v2 (#187)" on the canvas):
 
 - **Full width, no cards.** Each post sits on a porcelain block; a thin grey band separates posts. No band between the page title and the first post
-- **Same structure for every post:** avatar, name and relative time ("7h ago"), then title on the left and duration on the right, then the optional caption, then the media, then the footer: focus pills (and, on your own posts, the visibility dropdown) on the left, the like on the right
-- **Media, one fixed height for every post**, so the feed has a steady rhythm:
-  - With a photo: a carousel, photo first (edge to edge, cropped to fill), then the moves. Two small dots show which panel is open
-  - Without a photo: the moves only, no carousel. A white full-width panel, moves in two columns, the first 10 shown, then "See X more exercises"
+- **Same structure for every post, cardless:** avatar, name and relative time (plus a ⋯ on your own posts), then title on the left and duration on the right, then the optional caption, then the focus pills, then the media. The post ends on the media; there is no footer
+- **Media, one fixed height (340px) for every post**, so the feed has a steady rhythm:
+  - With a photo: a carousel, photo first (edge to edge, cropped to fill), then the move slide. Two small dots show which panel is open
+  - Without a photo: the move slide alone
+- **The move slide:** white, "12 moves" in the title font, then one rhythm line ("45s on · 30s rest", or ranges like "30–60s on · 15–30s rest" when times vary; the last move's rest doesn't count). Moves are numbered in two columns, filled downwards. When times vary, each move shows its time under its name; when they're all the same, no per-row times. Up to 14 moves without times, 10 with, then "+N more". Times are displayed from the data, so the generator stays free to vary them (pyramids included)
+- **The blob:** a brand blob in the slide's top-right corner, tinted by the workout's first focus with the same colours as Progress's focus mix (Forest and Mauve lighter, about 18 %, the light colours about 40 %), turned by a seed from the post's id so each post stays the same while posts vary. Test: you should see "12 moves" before the blob
 - **Avatar:** the initial on a brand colour picked from the user's id (Orange, Forest, Mauve, Yellow), so a person always has the same colour. Forest text on the light colours. Profile photos replace it later
-- **The like:** a thumb with the count right after it, on the right where the thumb rests. Not liked: Mauve outline. Liked: filled Warm Orange (not red: Deep Brick is for errors only). The tap animation starts when the finger lifts (`click`): 1.2x pop, a −12° tilt, a small burst of brand-colour dots, about 0.4 s. (The orange thumb reads as "very Strava" to a first-time viewer: brand colour and like icon are a v1.1 conversation)
+- **The like:** a floating pill (thumb and count) in the media's bottom-right corner. Porcelain with a soft shadow on standard backgrounds; dark translucent Forest on photo posts. The thumb sits to the left of the count. Not liked: Mauve outline. Liked: filled Warm Orange (not red: Deep Brick is for errors only). The tap animation starts when the finger lifts (`click`): 1.2× pop, a −12° tilt, and a small burst of brand-colour dots, lasting about 0.4 s. The orange thumb reads as "very Strava" to a first-time viewer: brand colour and like icon are a v1.1 conversation.
 - **Fundamentals pill** only when it was the workout's only focus, as on Progress
 - **Page title** scrolls away with the content, like Progress. A sticky frosted header is a later decision for every page at once
-- **Browse only in V1.** Swiping the carousel and "See X more" are the only interactions besides the like. Later: tapping a post opens the full workout with "Do this workout"
+- **Browse only in V1.** Swiping the carousel is the only interaction besides the like ("+N more" is a label for now; the full-workout sheet is v1.1). Later: tapping a post opens the full workout with "Do this workout"
 
 Comments are outside V1. When they come: a comment icon and count next to the like, plus the latest comments, each with its own like.
 
@@ -207,11 +209,11 @@ Comments are outside V1. When they come: a comment icon and count next to the li
 
 A shared post is never deleted: it is **hidden** (`hidden_at`) and can be shown again at any time. Sharing a hidden workout again means un-hiding it.
 
-- **The control:** a small dropdown on your own posts only, "On feed ⌄" or "Only me ⌄", with `fa-users` (on the feed) or `fa-user` (only you). Tapping opens a little menu with both options, the current one ticked. It is information first, a control second, so it stays light: outlined, 11px like the pills, Mauve when "Only me"
+- **The control:** a small visibility dropdown on your own posts only, "On feed ⌄" or "Only me ⌄", with `fa-users` (on the feed) or `fa-user` (only you). Tapping opens a little menu with both options, the current one ticked. It is information first, a control second, so it stays light: outlined, 11px like the pills, Mauve when "Only me". On the Feed, it lives inside a ⋯ menu in the post header (own posts only), which opens downwards; on Progress, it remains the standalone "On feed ⌄" dropdown.
 - **Why a dropdown with a chevron:** a plain label didn't look tappable, and the chevron is the familiar "who can see this" pattern. A switch was considered and kept for a future details view: a column of switches down Progress would read like a settings screen
 - **The lock icon is not used:** on the Train form, the lock already means "always included, you can't change this"
-- **The menu opens upwards,** so it never ends up under the fixed bottom navbar
-- **Where it shows:** on Progress, at the right end of the focus pills line, for sessions that have a post (stopped and never-shared rows show nothing; "share a past workout" is US-29). On the Feed, after the focus pills of your own posts
+- **The menu opens upwards on Progress,** so it never ends up under the fixed bottom navbar; the feed's ⋯ menu sits in the post header, so it opens downwards
+- **Where it shows:** on Progress, at the right end of the focus pills line, for sessions that have a post (stopped and never-shared rows show nothing; "share a past workout" is US-29). On the Feed, behind the ⋯ in your own posts' header
 - **On Progress,** choosing an option flips the dropdown in place, no page jump
 - **On the Feed,** choosing "Only me" swaps the whole post for a Forest notice: "Hidden from the feed", "Show it again any time in Progress", and a yellow **Undo**. Undo brings the post back. The notice fades in, then fades and collapses after 6 seconds, so the posts below glide up. Reduced motion is respected
 - **Later:** smooth the post → notice swap with the View Transitions API; close the menu on a tap outside; a "my posts" feed filter that shows your hidden posts with "Only me"
@@ -261,11 +263,10 @@ SKIPO is made for phones, but recruiters open it on a laptop. On large screens w
 Friends who tried SKIPO stayed in the browser and didn't know it could live on the home screen. Installation should be easy to find without interrupting workouts.
 
 - **Header button:** "Install" in Smoky Mauve next to the SKIPO wordmark, with a soft shine sweeping across the word every 8 seconds (porcelain and lilac on the inverse header). It replaced the planned pulse, which played unseen under the sign-in flash; the goal is getting SKIPO onto home screens. Respects reduced motion. Hidden when SKIPO already runs as an installed app
-- **Android / Chrome:** the button opens the browser's own install dialog (`beforeinstallprompt`, caught early in `application.js`)
-- **iPhone / Safari:** no install button is possible, so the button opens a guide sheet: Menu, Share, View More, Add to Home Screen, Add (the `install-steps` component, shared with the desktop stage). Checked on a real iPhone (iOS 26, compact tab bar). Android steps not yet checked on a real phone
+- **Android / Chrome:** the button opens the browser's own install dialog (`beforeinstallprompt`, caught by an inline script in the layout's head, which runs before Chrome fires it)
+- **iPhone / Safari:** no install button is possible, so the button opens a guide sheet: Menu, Share, View More, Add to Home Screen, Add (the `install-steps` component, shared with the desktop stage). Checked on a real iPhone (iOS 26, compact tab bar). The sheet shows the steps for the visitor's OS (Android or iPhone, by user agent). Android checked on a real phone (Chrome)
 - **Landing page:** a quiet underlined hint under the buttons, "Best as an app: add SKIPO to your Home Screen", doing the same as the header button
 - **No post-workout prompt:** dropped as too pushy
-- **Later:** an Android user who dismisses Chrome's dialog sees the iPhone guide on the next tap
 
 ---
 
@@ -519,10 +520,10 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Sound: countdown beeps and spoken exercise names, behind one on/off toggle
 - Progress: 3M / 1Y / All, weekly bars with a swipe to a calendar, "How you train", full-width history. Human units, Fundamentals shown only when it was the only focus, stopped sessions shown quietly and counted
 - Workout complete: a card over the dimmed page with confetti in between, celebrate then share (caption and photo together, both optional), buttons not swipes. Done → Progress, Share → Feed. Stopped: calm, no share
-- Feed: full width with bands between posts, one post structure, fixed-height media (photo carousel or moves panel), avatar colour from the user's id, thumb like in orange with a pop, tilt and burst on release. Browse only in V1
-- Posts are hidden, never deleted: an "On feed / Only me" dropdown (`fa-users` / `fa-user`) on your own posts, in the Feed and on Progress; hiding from the Feed shows an Undo notice that fades
+- Feed: cardless posts on Mist bands, one post structure ending on the media (photo carousel or the move slide, 340px), a seeded brand blob tinted by focus, numbered moves with times only when they vary, a floating like pill. Browse only in V1
+- Posts are hidden, never deleted: "On feed / Only me" (`fa-users` / `fa-user`), in a ⋯ menu on your own feed posts and as a dropdown on Progress; hiding from the Feed shows an Undo notice that fades
 - Laptops and desktops get the desktop stage: the real app in a CSS-drawn phone frame, an intro with the demo login, and a QR code with install steps
-- Installing SKIPO: an "Install" button with a shine in the header and a hint on the landing page, both opening Chrome's dialog or an iPhone guide sheet; no post-workout prompt
+- Installing SKIPO: an "Install" button with a shine in the header and a hint on the landing page, both opening Chrome's dialog or a guide sheet for the visitor's OS; no post-workout prompt
 
 ---
 

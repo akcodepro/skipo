@@ -1,24 +1,30 @@
+$like-button-padding: 16px;
+$like-button-icon-size: 22px;
+
 .like-button {
   // Reset browser defaults
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 0 $like-button-padding;
   font: inherit;
   cursor: pointer;
 
   // Layout
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   min-height: 44px;
+  border-radius: 999px;
   position: relative;
 
-  // Default colour
+  // Default appearance
+  background: $warm-porcelain;
+  box-shadow: 0 2px 10px rgba($deep-forest, 0.14);
   color: $smoky-mauve;
 
   &__icon {
-    width: 22px;
-    height: 22px;
+    width: $like-button-icon-size;
+    height: $like-button-icon-size;
     flex-shrink: 0;
 
     // Outline appearance
@@ -38,7 +44,7 @@
 
   &__burst {
     position: absolute;
-    left: 11px;
+    left: $like-button-padding + $like-button-icon-size / 2;
     top: 50%;
     pointer-events: none;
   }
@@ -76,6 +82,17 @@
   &--popping .like-button__icon {
     animation: like-pop 0.4s ease-out;
   }
+
+  &--on-photo {
+    background: rgba($deep-forest, 0.72);
+    color: $warm-porcelain;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  &--on-photo &__count {
+    color: $warm-porcelain;
+  }
 }
 
 @keyframes like-pop {
@@ -83,6 +100,7 @@
   40%  { transform: scale(1.2) rotate(-12deg); }
   100% { transform: scale(1) rotate(0); }
 }
+
 @keyframes like-burst {
   0% {
     transform: translate(0, 0) scale(0.6);
