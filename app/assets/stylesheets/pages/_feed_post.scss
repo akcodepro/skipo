@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px $screen-gutter 12px;
+  padding: 16px $screen-gutter 0;
   background-color: $warm-porcelain;
 
   &__header {
@@ -14,6 +14,8 @@
   &__author {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-width: 0;
   }
 
   &__name {
@@ -53,19 +55,6 @@
     margin: 0;
   }
 
-  &__footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  &__footer-left {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
   &__pills {
     display: flex;
     flex-wrap: wrap;
@@ -75,6 +64,14 @@
   &__media {
     height: 340px;
     margin: 0 calc(-1 * #{$screen-gutter});
+    position: relative;
+  }
+
+  &__like {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1;
   }
 
   &__photo {

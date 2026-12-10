@@ -1,6 +1,7 @@
 <article class="feed-post" id="<%= dom_id(shared_workout) %>">
   <div class="feed-post__header">
     <%= render "shared/avatar", user: shared_workout.user %>
+
     <div class="feed-post__author">
       <span class="feed-post__name">
         <%= shared_workout.user.display_name %>
@@ -9,6 +10,12 @@
         <%= time_ago_in_words(shared_workout.created_at) %> ago
       </span>
     </div>
+
+    <% if shared_workout.user_id == current_user.id %>
+      <%= render "shared_workouts/post_visibility",
+        shared_workout: shared_workout,
+        menu: true %>
+    <% end %>
   </div>
 
   <div class="feed-post__heading">
@@ -26,6 +33,10 @@
     </p>
   <% end %>
 
+  <div class="feed-post__pills">
+    <%= render "shared/focus_pills",
+      workout: shared_workout.workout_session.workout %>
+  </div>
 
   <div class="feed-post__media">
     <% if shared_workout.photo.attached? %>
@@ -76,20 +87,10 @@
         workout: shared_workout.workout_session.workout,
         seed: shared_workout.id %>
     <% end %>
-  </div>
 
-  <div class="feed-post__footer">
-    <div class="feed-post__footer-left">
-      <div class="feed-post__pills">
-        <%= render "shared/focus_pills",
-          workout: shared_workout.workout_session.workout %>
-      </div>
-
-      <% if shared_workout.user_id == current_user.id %>
-        <%= render "shared_workouts/post_visibility", shared_workout: shared_workout %>
-      <% end  %>
+    <div class="feed-post__like">
+      <%= render "shared_workouts/like_button",
+        shared_workout: shared_workout %>
     </div>
-
-    <%= render "shared_workouts/like_button", shared_workout: shared_workout %>
   </div>
 </article>
