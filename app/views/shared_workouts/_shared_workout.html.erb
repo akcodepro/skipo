@@ -45,8 +45,9 @@
           </div>
 
           <div class="feed-post__panel">
-            <%= render "shared/move_grid",
-              workout: shared_workout.workout_session.workout %>
+            <%= render "shared/move_slide",
+              workout: shared_workout.workout_session.workout,
+              seed: shared_workout.id %>
           </div>
 
         </div>
@@ -71,8 +72,9 @@
 
       </div>
     <% else %>
-      <%= render "shared/move_grid",
-        workout: shared_workout.workout_session.workout %>
+      <%= render "shared/move_slide",
+        workout: shared_workout.workout_session.workout,
+        seed: shared_workout.id %>
     <% end %>
   </div>
 

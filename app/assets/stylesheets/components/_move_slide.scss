@@ -1,0 +1,102 @@
+.move-slide {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 22px $screen-gutter 70px;
+  background: white;
+
+  &--timed &__list {
+    row-gap: 8px;
+  }
+
+  &__blob {
+    position: absolute;
+    top: -80px;
+    right: -70px;
+    width: 230px;
+    height: 230px;
+    rotate: var(--blob-turn, 0deg);
+    opacity: 0.4;
+    pointer-events: none;
+
+    &--fundamentals { color: $golden-yellow; }
+    &--power { color: $warm-orange; }
+    &--technical { color: $dusty-lilac; }
+    &--freestyle { color: color-mix(in srgb, $deep-forest 45%, white); }
+
+    // Dark colours shout at 0.4, so they get a lighter touch
+    &--footwork { color: $deep-forest; opacity: 0.18; }
+    &--rhythm_coordination { color: $smoky-mauve; opacity: 0.18; }
+  }
+
+  // Everything but the blob sits above it
+  &__count,
+  &__subline,
+  &__list,
+  &__more {
+    position: relative;
+  }
+
+  &__count {
+    margin: 0;
+    font-family: $headers-font;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &__subline {
+    margin: 0;
+    font-size: 14px;
+    color: $smoky-mauve;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 1), auto);
+    grid-auto-flow: column;
+    gap: 9px 18px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 8px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  &__number {
+    color: $smoky-mauve;
+  }
+
+  &__name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__time {
+    grid-column: 2;
+    font-size: 12px;
+    color: $smoky-mauve;
+  }
+
+  &__more {
+    position: absolute;
+    left: $screen-gutter;
+    bottom: 24px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
