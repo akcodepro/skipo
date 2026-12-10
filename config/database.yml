@@ -17,8 +17,8 @@ default: &default
   encoding: unicode
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
-  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-
+  # One shared pool for Puma's threads plus Solid Queue's threads (async mode, #211).
+  max_connections: 10
 
 development:
   <<: *default
