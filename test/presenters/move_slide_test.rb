@@ -27,10 +27,42 @@ class MoveSlideTest < ActiveSupport::TestCase
     assert_equal 4, slide.more
   end
 
+  test "blob focus uses the first non-fundamentals focus" do
+    slide = MoveSlide.new(
+      build_workout(on: [ 45 ], rest: 30, focus: [ "fundamentals", "power" ])
+    )
+
+    assert_equal "power", slide.blob_focus
+  end
+
+  test "blob focus defaults to fundamentals" do
+    slide = MoveSlide.new(
+      build_workout(on: [ 45 ], rest: 30, focus: [ "fundamentals" ])
+    )
+
+    assert_equal "fundamentals", slide.blob_focus
+  end
+
+  test "rows are half the displayed moves rounded up" do
+    slide = MoveSlide.new(build_workout(on: [ 45 ] * 8, rest: 30))
+
+    assert_equal 4, slide.rows
+  end
+
+  test "timed slide rows are based on the displayed moves" do
+    on = [ 30, 40, 50, 60, 60, 50, 40, 30, 40, 50, 60, 50, 40, 30 ]
+    slide = MoveSlide.new(build_workout(on: on, rest: 30))
+
+    assert_equal 5, slide.rows
+  end
+
   private
-    def build_workout(on:, rest:)
+    def build_workout(on:, rest:, focus: [ "fundamentals" ])
       workout = @user.workouts.create!(
-        title: "Test workout", focus: [ "fundamentals" ], difficulty: 2, requested_duration_seconds: 600
+        title: "Test workout",
+        focus: focus,
+        difficulty: 2,
+        requested_duration_seconds: 600
       )
       on.each_with_index do |seconds, index|
         last = index == on.size - 1
