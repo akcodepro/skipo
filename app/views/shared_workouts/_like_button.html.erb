@@ -7,7 +7,8 @@
         class: class_names(
           "like-button",
           "like-button--liked": liked,
-          "like-button--popping": popping),
+          "like-button--popping": popping,
+          "like-button--on-photo": shared_workout.photo.attached?),
         aria: { pressed: liked } do %>
     <svg class="like-button__icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 10v12"></path>
