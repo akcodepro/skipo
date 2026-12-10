@@ -22,7 +22,7 @@ Every jump rope app I tried was a Tabata timer with a rope icon. I wanted workou
 - **On a laptop**, SKIPO opens in a phone frame, with a QR code to take it to your phone.
 - **Install** SKIPO on your phone's home screen: Chrome's own dialog on Android, a step-by-step guide on iPhone
 
-**Next:** a redesigned feed post.
+**Next:** a short demo GIF of the whole journey.
 
 ## How generation works
 
