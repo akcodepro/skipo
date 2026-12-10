@@ -73,7 +73,7 @@
   }
 
   &__media {
-    height: 260px;
+    height: 340px;
     margin: 0 calc(-1 * #{$screen-gutter});
   }
 
@@ -93,6 +93,7 @@
     display: flex;
     height: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 
