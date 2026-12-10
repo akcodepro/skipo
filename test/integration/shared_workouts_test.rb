@@ -184,6 +184,16 @@ class SharedWorkoutsTest < ActionDispatch::IntegrationTest
       count: 0
   end
 
+  test "showing a post again from the feed menu keeps the menu" do
+    shared_workout = create_shared_workout(user: @user, hidden: true)
+
+    patch shared_workout_path(shared_workout),
+      params: { shared_workout: { hidden: "false" }, menu: "true" },
+      as: :turbo_stream
+
+    assert_select "turbo-stream[target='#{dom_id(shared_workout, :visibility)}'] .post-visibility--menu"
+  end
+
   private
     def share(workout_session, caption: "Legs are done.")
       post workout_session_shared_workout_path(workout_session),
