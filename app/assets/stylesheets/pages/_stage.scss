@@ -1,22 +1,25 @@
 .stage {
   --device-scale: 1;
+  --stage-gutter: clamp(40px, 5vw, 96px);
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   align-items: center;
   gap: clamp(40px, 4vw, 72px);
+  row-gap: 24px;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 32px clamp(40px, 5vw, 96px);
+  padding: 32px var(--stage-gutter) 0;
   background-color: $mist;
   color: $deep-forest;
 
-  @media (max-height: 980px) { --device-scale: 0.9; }
-  @media (max-height: 880px) { --device-scale: 0.8; }
-  @media (max-height: 780px) { --device-scale: 0.7; }
+  @media (max-height: 980px) { --device-scale: 0.85; }
+  @media (max-height: 880px) { --device-scale: 0.74; }
+  @media (max-height: 780px) { --device-scale: 0.70; }
 
   &__blob {
     position: absolute;
@@ -146,7 +149,69 @@
     width: 100%;
   }
 
-    // Narrower laptops: two columns, the QR block moves under the intro
+  &__footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 60px;
+    margin-inline: calc(-1 * var(--stage-gutter));
+    padding-inline: var(--stage-gutter);
+    border-top: 1px solid rgba($deep-forest, 0.1);
+    background: rgba($warm-porcelain, 0.85);
+  }
+
+  &__byline {
+    margin: 0;
+    font-size: 13px;
+    color: $smoky-mauve;
+
+    strong {
+      color: $deep-forest;
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: $deep-forest;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $deep-forest; // stops Bootstrap's link hover colour
+      background: rgba($deep-forest, 0.08);
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__about {
+    gap: 8px;
+  }
+
+  // Narrower laptops: two columns, the QR block moves under the intro
   @media (max-width: 1279px) {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -178,24 +243,6 @@
     &__heading   { grid-area: heading; align-self: end; }
     &__aside &__text { grid-area: text; align-self: start; }
     &__platforms { grid-area: platforms; }
-  }
-}
-
-@keyframes stage-drift-mist {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate(28px, 20px) rotate(8deg) ;
-  }
-}
-
-@keyframes stage-drift-yellow {
-  from {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  to {
-  transform: translate(-22px, -18px) rotate(-6deg);
   }
 }
 
