@@ -1,6 +1,6 @@
 # SKIPO: CSS conventions
 
-**Version:** 0.9
+**Version:** 0.10
 
 ## Naming: BEM
 
@@ -32,7 +32,11 @@
 ## Gotchas
 
 - simple_form wraps each item of `f.collection_check_boxes` / `f.collection_radio_buttons` in a `<span>`. Pass `{ item_wrapper_tag: false }` as the options hash to remove it
-- simple_form's `f.button :submit` adds Bootstrap's `btn` class. Use Rails' `f.submit` with our `.button` classes instead
+- simple_form's `f.button` takes the button **type** first (`f.button :submit`) and adds Bootstrap's `btn` class. For a plain submit, use Rails' `f.submit` with our `.button` classes. For a submit with HTML inside (an icon), use `button_tag type: "submit"` inside the form: a submit button belongs to the form it **sits in** in the HTML, wherever CSS paints it (`position: fixed` included)
+- **`button_to` with a block:** the URL comes first, the label comes from the block (`button_to path, class: ..., form: { class: ... } do`)
+- **Pages switch layout classes with notes:** a view says `content_for :action_bar, true`, the layout reads `content_for?(:action_bar)` in `<main>`'s `class_names`. It works because the view renders before the layout
+- **Two modifiers setting the same property:** the later one in the file wins, and nobody reading the HTML can tell which. One look modifier per element (`button--action`, not `button--primary button--action`)
+- **A decoration that reaches past its element:** a negative `bottom` pushes it below (`.action-bar::before` reaches the screen's bottom edge with `calc(-1 * (gap + navbar + navbar-bottom))`)
 - simple_form forms use our own `:field` wrapper (`simple_form_for ..., wrapper: :field`), defined once in the simple_form initializer. It outputs `.field` BEM classes instead of Bootstrap's. Initializer changes need a server restart
 - `link_to` takes `class:` directly. `html: { class: }` is a `simple_form_for` option, and on `link_to` it just outputs an `html` attribute
 - **`button_to` generates a `<form>`.** `class:` styles the button; style the form with `form_class:` (usually `margin: 0`, sometimes `display: flex`). In a flex row, the **form** is the flex item, so `flex-shrink: 0` goes on the form, not the button
@@ -100,9 +104,9 @@
 
 | Variable | Hex | Use |
 |---|---|---|
-| `$deep-forest` | #25483E | Main text, selected states, secondary buttons, Jump phase fill, the hidden notice, the QR code |
+| `$deep-forest` | #25483E | Main text, selected states, secondary buttons, Jump phase fill, the hidden notice, the QR code, the pinned action button |
 | `$warm-porcelain` | #F7F5EF | Page background, text on Forest |
-| `$warm-orange` | #F27C45 | Primary actions, progress, active difficulty |
+| `$warm-orange` | #F27C45 | Primary actions, progress, active difficulty, the arrow circle on the pinned action button |
 | `$golden-yellow` | #F4CF45 | Fundamentals (always included), Rest phase fill, rest blocks, Undo on Forest |
 | `$dusty-lilac` | #AAA3AB | Surfaces, borders, tracks. **Never for text** (2.3:1 on Porcelain) |
 | `$smoky-mauve` | #6B636D | Secondary text, inactive tabs, "Only me" (5.3:1 on Porcelain) |
@@ -116,19 +120,20 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 ## Layout variables (`config/_layout.scss`)
 
 - `$screen-max-width`, `$screen-gutter`: used by `.screen` and the header, never hardcoded
+- CSS custom properties in `_base.scss` (`:root`): `--navbar-bottom`, `--navbar-height` (66px), `--action-bar-height` (56px), `--action-bar-gap` (12px, between the tab bar and the action bar). `.screen--with-action` and `.action-bar` both read them, so the bar and the page's bottom space can't drift apart
 
 ## Components
 
 | Block | Elements | Modifiers |
 |---|---|---|
-| `.screen` | | `--with-nav` (room above the navbar, plus the bottom safe area), `--bleed` (no max width or gutter) |
-| `.button` | | `--primary` (orange), `--secondary` (forest), `--text` (a quiet text button, e.g. Done), `--small`, `--block` (full width) |
+| `.screen` | | `--with-nav` (room above the navbar, plus the bottom safe area), `--bleed` (no max width or gutter), `--with-action` (room for the navbar **and** a pinned action bar; switched on by `content_for :action_bar`) |
+| `.button` | `__icon` (44px Warm Orange circle holding the arrow) | `--primary` (orange), `--secondary` (forest), `--text` (a quiet text button, e.g. Done), `--small`, `--block` (full width), `--action` (the pinned "go" button: Forest pill, label left, `__icon` right, height `--action-bar-height`) |
 | `.pill` | `__icon`, `__dot` | `--outline` (follows the text colour, works on dark and light), `--fundamentals`, `--duration`, `--status` |
 | `.app-header` | `__brand` (wraps the logo and the install button), `__logo`, `__action`, `__install` (text button with a shine: a gradient clipped to the text, `install-shine` every 8 s, a `forced-colors` fallback) | `--inverse` (porcelain on dark, porcelain and lilac shine). Partial locals: `inverse`, `signed_in` |
 | `.flash-stack` | | |
 | `.flash` | `__message`, `__close` | `--notice`, `--alert`, `--dismissing` (passed to the `flash` controller) |
 | `.timeline` | `__item`, `__move` (link that opens the sheet), `__dot`, `__name`, `__time`, `__chevron`, `__rest` | |
-| `.action-bar` | `__form`, `__primary` (mix) | |
+| `.action-bar` | `__form` (the `button_to` form). `::before` fades the content into Porcelain 32px above the bar and stays solid down to the screen's bottom edge | |
 | `.sheet` | `__grabber`, `__close` | |
 | `.exercise-detail` | `__chips`, `__title`, `__stats`, `__stat`, `__stat-value`, `__stat-label`, `__visual`, `__section`, `__heading`, `__text` | `__stat--jump` |
 | `.status-bar-background` | | |
