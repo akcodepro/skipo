@@ -9,7 +9,9 @@
 ![Hotwire](https://img.shields.io/badge/Hotwire-Turbo%20%2B%20Stimulus-25483E)
 ![Mistral](https://img.shields.io/badge/AI-Mistral-F27C45)
 
-![SKIPO in 25 seconds: pick a workout, AI picks the rope moves, jump, share it, track your progress](docs/skipo-showcase.gif)
+<p align="center">
+  <img src="docs/skipo-showcase.gif" alt="SKIPO in 25 seconds: pick a workout, AI picks the rope moves, jump, share it, track your progress" width="640">
+</p>
 
 ## Try it
 
