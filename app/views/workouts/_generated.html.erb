@@ -111,10 +111,13 @@
   </dialog>
 
   <div class="action-bar">
-    <%= button_to "Start workout",
-      workout_workout_sessions_path(workout),
-      class: "button button--primary button--block action-bar__primary",
-      form: { class: "action-bar__form" }
-    %>
+    <%= button_to workout_workout_sessions_path(workout),
+          class: "button button--block button--action",
+          form: { class: "action-bar__form" } do %>
+      <span>Start workout</span>
+      <span class="button__icon" aria-hidden="true">
+        <i class="fa-solid fa-arrow-right"></i>
+      </span>
+    <% end %>
   </div>
 </div>

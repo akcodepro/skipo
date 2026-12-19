@@ -7,6 +7,18 @@
   max-width: $screen-max-width;
   padding-inline: $screen-gutter;
   z-index: 999;
+
+  // Fades the content scrolling under the bar: a hint there's more below
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -32px;
+    bottom: calc(-1 * (var(--action-bar-gap) + var(--navbar-height) + var(--navbar-bottom)));
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(rgba($warm-porcelain, 0), $warm-porcelain 32px);
+  }
 }
 
 .action-bar__form {

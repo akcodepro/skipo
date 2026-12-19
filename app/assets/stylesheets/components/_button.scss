@@ -49,6 +49,28 @@
       inset 0 -1px 0 rgba(0, 0, 0, 0.12);
   }
 
+  // The main "go" action, pinned in .action-bar (Build workout, Start workout)
+  &--action {
+    justify-content: space-between;
+    min-height: var(--action-bar-height);
+    padding: 0 6px 0 24px;
+    font-size: 18px;
+    color: $warm-porcelain;
+    background: $deep-forest;
+    box-shadow: 0 8px 22px rgba($deep-forest, 0.28);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: $deep-forest;
+    background: $warm-orange;
+  }
+
   &--small {
     height: 44px;
     padding: 0 18px;
