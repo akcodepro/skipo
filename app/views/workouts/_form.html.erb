@@ -98,5 +98,12 @@
     </div>
   </section>
 
-  <%= f.submit "Build my workout", class: "button button--primary button--block" %>
+  <div class="action-bar">
+    <%= button_tag type: "submit", class: "button button--block button--action" do %>
+      <span>Build workout</span>
+      <span class="button__icon" aria-hidden="true">
+        <i class="fa-solid fa-arrow-right"></i>
+      </span>
+    <% end %>
+  </div>
 <% end %>

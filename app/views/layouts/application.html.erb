@@ -82,7 +82,8 @@
   <main class="<%= class_names(
     'screen',
     'screen--with-nav': user_signed_in? && !content_for?(:hide_navbar),
-    'screen--bleed': content_for?(:bleed)
+    'screen--bleed': content_for?(:bleed),
+    'screen--with-action': content_for?(:action_bar)
   ) %>">
     <%= yield %>
   </main>

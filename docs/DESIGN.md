@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.16
+**Version:** 0.17
 **Status:** Exploratory
 
 ## Product
@@ -92,7 +92,7 @@ Inputs (V1):
 
 Primary action:
 
-**Build my workout**
+**Build workout**, pinned above the tab bar (see Primary actions under UI Direction)
 
 Work/rest intervals, tempo and volume are decided by the AI, not the user.
 
@@ -112,7 +112,7 @@ Layout (decided October 2026):
 - **Full-bleed Forest hero** reaching the top of the screen, bottom corners rounded. The header sits inside it in its inverse version. It holds the focus chips (Fundamentals always shown, in yellow), the title, three stats (total minutes, moves, level) and the AI's short description. A large tone-on-tone blob adds depth without hurting readability
 - **Timeline of moves:** a dot, the exercise name and the jump time per move, with the rest shown as a dashed connector between moves. No rest after the last move
 - **Exercise detail sheet:** tapping a move opens a bottom sheet with its category, level, jump and rest times, "What it is", "How to do it" (when written) and a "Demo video coming soon" slot for future visuals
-- **Sticky action bar** above the navbar with the orange **Start workout** button, always visible. A regenerate button joins it later
+- **Sticky action bar** above the navbar with the **Start workout** button (see Primary actions under UI Direction), always visible. A regenerate button joins it later
 - The rhythm strip that sat under the hero was removed (October 2026): it read as stripes and added decoration rather than information
 
 Primary action:
@@ -349,6 +349,16 @@ The goal is to establish the basic community experience without turning V1 into 
 - Subtle purposeful motion
 - High readability during active workouts
 
+### Primary actions (decided December 2026, "Builder: making Build my workout findable" on the canvas)
+
+A screen's main "go" action (Build workout, Start workout) must be visible at first glance on any phone, whatever the screen height or the length of the title above it.
+
+- **Pinned above the tab bar,** full width, never at the end of a long form where it falls below the fold
+- **One look:** a Forest pill, the label in Porcelain on the left, a Warm Orange circle with a Forest arrow on the right. It stands out on screens already full of yellow and orange
+- **A calm bottom zone:** content fades into Porcelain just above the button (a hint there's more to scroll) and stays hidden below it, so nothing peeks between the button and the tab bar. The page gets enough bottom space for its last field to scroll clear of the button
+- Short labels that say the result (verb plus thing): "Build workout", not "Build"
+- **Later:** a shine like the Install button, and a button that changes shape on scroll or shows a summary of the choices (15 min · Fundamentals · Medium)
+
 ### Navigation
 
 Mobile-native bottom tab bar, styled close to Apple's Liquid Glass.
@@ -485,7 +495,7 @@ They are not intended to define exact content, copy, navigation or final compone
 
 Content and UI details should be refined during implementation.
 
-Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen, hiding a post, the desktop stage and installing SKIPO live on the "SKIPO generated workout options" canvas.
+Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen, hiding a post, the desktop stage, installing SKIPO and the Build button live on the "SKIPO generated workout options" canvas.
 
 ---
 
@@ -524,6 +534,7 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Posts are hidden, never deleted: "On feed / Only me" (`fa-users` / `fa-user`), in a ⋯ menu on your own feed posts and as a dropdown on Progress; hiding from the Feed shows an Undo notice that fades
 - Laptops and desktops get the desktop stage: the real app in a CSS-drawn phone frame, an intro with the demo login, and a QR code with install steps
 - Installing SKIPO: an "Install" button with a shine in the header and a hint on the landing page, both opening Chrome's dialog or a guide sheet for the visitor's OS; no post-workout prompt
+- Primary actions: one pinned "go" button per screen (Forest pill, orange arrow circle) above the tab bar, with a calm bottom zone
 
 ---
 

@@ -1,6 +1,8 @@
 :root {
   --navbar-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) - 12px));
   --navbar-height: 66px;
+  --action-bar-height: 56px;
+  --action-bar-gap: 12px;
 }
 
 body {
