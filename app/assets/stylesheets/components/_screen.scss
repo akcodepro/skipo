@@ -6,6 +6,17 @@
   &--with-nav {
     padding-bottom: calc(var(--navbar-bottom) + var(--navbar-height) + 24px);
   }
+
+  &--with-action {
+    padding-bottom: calc(
+      var(--navbar-bottom)
+      + var(--navbar-height)
+      + var(--action-bar-gap)
+      + var(--action-bar-height)
+      + 24px
+    );
+  }
+
   &--bleed {
     max-width: none;
     padding-inline: 0;
