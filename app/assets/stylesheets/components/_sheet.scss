@@ -89,4 +89,8 @@
     line-height: 1.05;
     margin: 0;
   }
+
+  &__footer {
+    margin-top: auto; // pushes it to the bottom of the open side sheet
+  }
 }
