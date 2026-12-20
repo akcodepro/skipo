@@ -1,6 +1,6 @@
 # SKIPO — Design
 
-**Version:** 0.17
+**Version:** 0.18
 **Status:** Exploratory
 
 ## Product
@@ -252,11 +252,19 @@ SKIPO is made for phones, but recruiters open it on a laptop. On large screens w
 
 - **Who sees it:** screens at least 1024px wide, with a precise pointer and hover (a mouse). Phones and iPads never do. A script at the top of every app page sends those visitors to `/stage`, unless the page is already inside the stage's frame
 - **Middle:** a CSS-drawn iPhone 18 Pro (402×874 screen, island, status bar with the visitor's local time, signal, Wi-Fi and battery drawn as small SVGs). The real app runs inside it, in an iframe, so it behaves exactly as on a phone: mobile layout, fixed navbar and sheets kept inside the frame, login included
-- **Left:** the SKIPO wordmark, a headline ("Jump rope workouts, built around what you want to train."), a short intro, and a card with the demo login (Jamie) so visitors can try it right there
+- **Left:** the SKIPO wordmark, a headline ("Jump rope workouts, built for you."), a short intro, and a card with the demo login (Jamie) so visitors can try it right there
 - **Right:** a QR code to the live app ("Take SKIPO with you"), and two small install guides side by side, iPhone (Safari) and Android (Chrome), so someone who scanned can follow the steps on their phone
-- **Background:** Mist, with two soft blobs (Forest-tinted and pale yellow) peeking out from behind the phone
-- **Small windows:** the phone scales down with the window height (1, 0.9, 0.8, 0.7) without changing the app's size inside. Below 1280px wide, the stage drops to two columns: intro and a compact QR block on the left, the phone on the right
-- **Later:** deep links (opening `/feed` on a laptop currently starts the frame at home); the same frame for README screenshots and the showcase GIF
+- **Background:** Mist, with two soft blobs (Forest-tinted and pale yellow) peeking out from behind the phone. They slowly change shape and drift, so the page feels alive without moving anything that matters. Paused with reduced motion
+- **Footer (December 2026, "Stage panel" on the canvas):** a slim Porcelain bar across the bottom, always in view (sticky). On the left, "Built by Alex Kerespars, junior full-stack developer". On the right, GitHub, LinkedIn and Email links (a soft tint on hover), then **Behind the app**, which opens the side panel
+- **Behind the app (side panel):** slides in from the right, full height, over a dimmed stage. "Behind the app" label, the title "Built solo, from idea to production", then four tabs:
+  - **Why:** one line of story (the Apple Shortcut I built before SKIPO), then a before/after pair: "Before: my Shortcut" (Mist) next to "Now: SKIPO" (Forest outline), each problem facing its fix
+  - **What you can do:** the full journey, then cards for Build, Train, Share and Progress
+  - **How it's built:** the stack as chips, then cards for Generation, Jobs and Quality
+  - **What's next:** cards for the roadmap items that are public (no unannounced work)
+  - **Explore the code on GitHub** pinned at the bottom, in the same look as the app's primary actions
+  - Closes with Escape, the ✕ or a click on the dimmed stage; a click inside the panel does nothing. Keyboard and screen reader friendly (the dialog is named by its title, the tabs follow the ARIA tabs pattern)
+- **Small windows:** the phone scales down with the window height (1, 0.85, 0.74, 0.7), each step sized to fit the shortest window it covers, without changing the app's size inside. Below 1280px wide, the stage drops to two columns: intro and a compact QR block on the left, the phone on the right, the footer across the bottom. When the content is taller than the window, the page scrolls and the footer stays in view
+- **Later:** deep links (opening `/feed` on a laptop currently starts the frame at home); the same frame for README screenshots and the showcase GIF; outline icons in the footer, like the canvas; a second pass on the Why copy
 
 ### Installing SKIPO (decided and shipped December 2026, #175, US-28)
 
@@ -495,7 +503,7 @@ They are not intended to define exact content, copy, navigation or final compone
 
 Content and UI details should be refined during implementation.
 
-Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen, hiding a post, the desktop stage, installing SKIPO and the Build button live on the "SKIPO generated workout options" canvas.
+Mockups for the generated workout, the active workout, the Progress tab, the Feed, the workout complete screen, hiding a post, the desktop stage, installing SKIPO, the Build button and the stage panel live on the "SKIPO generated workout options" canvas.
 
 ---
 
@@ -532,7 +540,7 @@ Mockups for the generated workout, the active workout, the Progress tab, the Fee
 - Workout complete: a card over the dimmed page with confetti in between, celebrate then share (caption and photo together, both optional), buttons not swipes. Done → Progress, Share → Feed. Stopped: calm, no share
 - Feed: cardless posts on Mist bands, one post structure ending on the media (photo carousel or the move slide, 340px), a seeded brand blob tinted by focus, numbered moves with times only when they vary, a floating like pill. Browse only in V1
 - Posts are hidden, never deleted: "On feed / Only me" (`fa-users` / `fa-user`), in a ⋯ menu on your own feed posts and as a dropdown on Progress; hiding from the Feed shows an Undo notice that fades
-- Laptops and desktops get the desktop stage: the real app in a CSS-drawn phone frame, an intro with the demo login, and a QR code with install steps
+- Laptops and desktops get the desktop stage: the real app in a CSS-drawn phone frame, an intro with the demo login, a QR code with install steps, and a sticky footer opening a "Behind the app" side panel (Why, What you can do, How it's built, What's next)
 - Installing SKIPO: an "Install" button with a shine in the header and a hint on the landing page, both opening Chrome's dialog or a guide sheet for the visitor's OS; no post-workout prompt
 - Primary actions: one pinned "go" button per screen (Forest pill, orange arrow circle) above the tab bar, with a calm bottom zone
 

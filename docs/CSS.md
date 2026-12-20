@@ -1,6 +1,6 @@
 # SKIPO: CSS conventions
 
-**Version:** 0.10
+**Version:** 0.11
 
 ## Naming: BEM
 
@@ -57,7 +57,7 @@
 - **Rounded frames:** the outer radius = the inner radius + the bezel, so inner and outer corners stay parallel
 - Full-screen layouts: `min-height: 100dvh` (with a `100vh` fallback), never `height: 100vh`, which hides content behind Safari's toolbars. A screen that must cover everything: `position: fixed; inset: 0`
 - A base rotation that must survive `animation: none` goes in the standalone `rotate` property; keyframes then hold only the movement
-- Decorative layers behind content: `isolation: isolate` on the block plus `z-index: -1` on the decoration, or it slides behind the block's own background. `overflow: hidden` on the block stops decorations from adding a scrollbar
+- Decorative layers behind content: `isolation: isolate` on the block plus `z-index: -1` on the decoration, or it slides behind the block's own background. `overflow: clip` on the block stops decorations from adding a scrollbar (not `hidden`: see `position: sticky` below)
 - Position decorations with px, not `%`: `top: -4%` is a percentage of the container's height, so it moves when the page gets taller. To follow the page centre, use `left: calc(50% - 360px)`
 - Inputs need `font-size: 16px` minimum, or iPhone Safari zooms in on tap
 - Icons: Font Awesome is sized with `font-size`, inline SVGs with `width`/`height`. An icon class used for both sets all three to the same value
@@ -90,6 +90,12 @@
 - **iOS status bar blur:** iOS blurs content scrolling under the status bar unless a fixed element touches the top edge. The `.status-bar-background` strip in the layout does that on every page. Tested on iPhone 13 (installed app): it needs at least 5px of height and must be painted (`transparent` brings the blur back), but `rgba($warm-porcelain, 0.01)` is enough, so it's invisible and needs no colour per page. Don't delete the "empty" div
 - **A comma list of selectors shares every declaration.** `.app-header__logo, .app-header__install { background-image: ... }` gave the logo the install shine as a solid box. One rule per job
 - **Text gradients** (`background-clip: text` with a transparent fill) vanish in Windows' high-contrast mode, which drops background images: add `@media (forced-colors: active) { -webkit-text-fill-color: currentColor; }`
+- **`display` on a `<dialog>` shows it even when closed.** A closed dialog is hidden by the browser's own `display: none`, and any `display` you set wins. Set layout on the open state only: `&--side[open] { display: flex; }`
+- **Same trap with the `hidden` attribute:** a block with `display: flex` would beat `hidden`. Bootstrap saves us with `[hidden] { display: none !important; }`; without Bootstrap, add that rule yourself
+- **`position: sticky` needs a scrolling ancestor.** `overflow: hidden` on a parent makes it a scroll container that never scrolls, so the element sticks inside it and never moves (the stage footer). `overflow: clip` clips the same way without creating a scroll container
+- **A missing `;` before a nested rule** (`transition: … ease` then `&:hover {}`): Sass reads it as a nested property and swallows the next rules, with no error. When a whole block of styles vanishes, check the line above it
+- **Style states from ARIA attributes** when they exist: `&[aria-selected="true"]` on a tab. The attribute the screen reader reads is the one the CSS reads, so the two can't drift apart. The selected rule comes after `:hover` (same weight, the later one wins)
+- **Orphans in headlines:** `text-wrap: balance` spreads the words evenly across lines ("you." never sits alone). `text-wrap: pretty` is the lighter version for paragraphs. Older browsers ignore both
 - **Turbo replaces a partial with only the locals the server passes.** Anything passed in from elsewhere is lost after the first tap. Decide a modifier inside the partial (`like-button--on-photo` from `shared_workout.photo.attached?`), or send what's needed with the request (`menu` with the visibility form)
 - **Position a replaced partial from a wrapper outside it** (`feed-post__like`): the partial is swapped, the wrapper and its position stay
 
@@ -98,7 +104,8 @@
 - **`flash`** dismisses an element: after `data-flash-timeout-value` ms (0 = never), it adds the class passed in `data-flash-dismissing-class`, waits 300 ms, then removes the element. Used by `.flash` (`flash--dismissing`) and `.hidden-notice` (`hidden-notice--dismissing`, 6000 ms). The class is **required**: with the classes API, reading a class the HTML didn't pass throws an error
 - **`swipe-dots`** marks the current panel's dot, with the `active` class passed in
 - **`clock`** writes the local time (`9:41` style, `Intl.DateTimeFormat`) into its `time` target and refreshes it. Used by the device frame's status bar
-- **`install`** hides its element when SKIPO runs as an installed app (`display-mode: standalone`, `navigator.standalone`) or after `appinstalled`. On tap, it shows Chrome's saved offer (`window.skipoInstallPrompt`, caught by an inline script in the layout's head, because Chrome fires it once, early, before modules load). With no offer, it shows the steps for the visitor's OS (`iphone` / `android` targets, by user agent) and dispatches `install:guide`, which opens the `sheet`. **`sheet`** has an optional `frame` target (`hasFrameTarget`), so it works without a Turbo frame
+- **`install`** hides its element when SKIPO runs as an installed app (`display-mode: standalone`, `navigator.standalone`) or after `appinstalled`. On tap, it shows Chrome's saved offer (`window.skipoInstallPrompt`, caught by an inline script in the layout's head, because Chrome fires it once, early, before modules load). With no offer, it shows the steps for the visitor's OS (`iphone` / `android` targets, by user agent) and dispatches `install:guide`, which opens the `sheet`. **`sheet`** has an optional `frame` target (`hasFrameTarget`), so it works without a Turbo frame. `closeOnBackdrop` closes only when the click lands **outside** the dialog's box (`getBoundingClientRect`): the backdrop and the dialog's own padding both report the dialog as the target
+- **`tabs`** switches panels: `tab` and `panel` targets, `select` on each tab's click. It reads the clicked tab's `aria-controls`, sets `aria-selected` on every tab and `hidden` on every panel. Order-proof (it matches by id, not position). Used in the stage's side panel
 
 ## Colours
 
@@ -111,7 +118,7 @@
 | `$dusty-lilac` | #AAA3AB | Surfaces, borders, tracks. **Never for text** (2.3:1 on Porcelain) |
 | `$smoky-mauve` | #6B636D | Secondary text, inactive tabs, "Only me" (5.3:1 on Porcelain) |
 | `$deep-brick` | #A6382B | **Errors only**: invalid field borders and error messages (6:1 on Porcelain). Always paired with an icon or text, never colour alone |
-| `$mist` | #E4E0E5 | Secondary text on Forest (hero labels, description), the desktop stage background |
+| `$mist` | #E4E0E5 | Secondary text on Forest (hero labels, description), the desktop stage background, the tab track, the side panel's close button, the "before" card |
 
 Forest text on Orange only at 18.66px bold or larger (3.7:1, large text only).
 
@@ -134,7 +141,8 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 | `.flash` | `__message`, `__close` | `--notice`, `--alert`, `--dismissing` (passed to the `flash` controller) |
 | `.timeline` | `__item`, `__move` (link that opens the sheet), `__dot`, `__name`, `__time`, `__chevron`, `__rest` | |
 | `.action-bar` | `__form` (the `button_to` form). `::before` fades the content into Porcelain 32px above the bar and stays solid down to the screen's bottom edge | |
-| `.sheet` | `__grabber`, `__close` | |
+| `.sheet` | `__grabber`, `__close`, `__header`, `__eyebrow` (small uppercase label), `__title`, `__footer` (pushed to the bottom with `margin-top: auto`) | `--side` (full height from the right, 560px, square corners; a flex column with a 22px gap when `[open]`; the close button moves to line up with the header) |
+| `.tabs` | `__list` (the `role="tablist"` track: 4 equal columns on Mist), `__tab` (selected state from `[aria-selected="true"]`), `__panel` (`role="tabpanel"`, `tabindex="0"`). Driven by the `tabs` controller | |
 | `.exercise-detail` | `__chips`, `__title`, `__stats`, `__stat`, `__stat-value`, `__stat-label`, `__visual`, `__section`, `__heading`, `__text` | `__stat--jump` |
 | `.status-bar-background` | | |
 | `.resume-banner` | `__text` | |
@@ -160,7 +168,8 @@ Active workout phase tones (set as custom properties on `.workout-session`): Get
 | Block | Page |
 |---|---|
 | `.landing` (`__blob` with `--lilac` / `--yellow`, `__hero`, `__title`, `__tagline`, `__actions`, `__install` (the install hint)) | Logged-out home (hides the header via `content_for :hide_header`, full width via `content_for :bleed`) |
-| `.stage` (`__blob` (`--mist`, `--yellow`, positioned from the page centre), `__intro`, `__brand`, `__title` (fluid with `clamp`), `__text`, `__demo`, `__demo-label`, `__demo-login`, `__device`, `__aside`, `__qr` (white tile, rqrcode SVG), `__heading`, `__platforms` (two `install-steps` side by side)). Three columns (intro, phone, aside); below 1280px wide, two columns with `grid-template-areas` (intro and a compact aside on the left, the phone spanning both rows on the right). Sets `--device-scale` by window height (1, 0.9, 0.8, 0.7) | Desktop stage (`/stage`, its own `stage` layout: no header, navbar or flash). Large screens with a mouse are sent here by a script in `application.html.erb`'s head, unless already inside the iframe |
+| `.stage` (`__blob` (`--mist`, `--yellow`, positioned from the page centre, slow `stage-blob-*` morph and drift), `__intro`, `__brand`, `__title` (fluid with `clamp`, `text-wrap: balance`), `__text`, `__demo`, `__demo-label`, `__demo-login`, `__device`, `__aside`, `__qr` (white tile, rqrcode SVG), `__heading`, `__platforms` (two `install-steps` side by side), `__footer` (sticky, full bleed via a negative `--stage-gutter` margin), `__byline`, `__links`, `__link` (tint on hover and focus), `__about` (mix on the "Behind the app" button)). `--stage-gutter` holds the side padding once. Three columns (intro, phone, aside) over a footer row (`1fr auto`, rows gap 24px); below 1280px wide, two columns with `grid-template-areas` (intro and a compact aside on the left, the phone spanning both rows on the right, the footer across the bottom). Sets `--device-scale` by window height (1, 0.85, 0.74, 0.7): each step fits the **bottom** of its range, (height − 116px) ÷ 896px. `overflow: clip`, so the footer can stick. Hosts the `sheet` controller for the side panel | Desktop stage (`/stage`, its own `stage` layout: no header, navbar or flash). Large screens with a mouse are sent here by a script in `application.html.erb`'s head, unless already inside the iframe |
+| `.about` (`__text`, `__heading` (small uppercase label), `__list`, `__card` (`--before`: Mist, `--now`: Forest outline), `__card-title`, `__card-text`, `__compare` (two cards side by side), `__points`, `__chips`, `__chip`). Sits on each `tabs__panel` as a mix: a flex column with an 18px gap | Desktop stage: the content of the "Behind the app" panel |
 | `.workout-builder` (`__header`, `__title`, `__subtitle`, `__form`, `__section`, `__section-title`, `__note`) | Train form |
 | `.generated-workout` (`__hero`, `__blob`, `__chips`, `__title`, `__stats`, `__stat`, `__stat-value` (`--level`), `__stat-number`, `__stat-unit`, `__stat-label`, `__description`, `__exercises`) | Generated workout |
 | `.workout-state` | Generating and generation failed |
