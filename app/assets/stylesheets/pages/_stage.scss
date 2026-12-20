@@ -80,12 +80,14 @@
     font-size: clamp(34px, calc(2.4vw + 10px), 44px);
     font-weight: 700;
     line-height: 1.05;
+    text-wrap: balance;
   }
 
   &__text {
     margin: 0;
     font-size: 17px;
     line-height: 1.5;
+    text-wrap: pretty;
     color: $smoky-mauve;
   }
 
