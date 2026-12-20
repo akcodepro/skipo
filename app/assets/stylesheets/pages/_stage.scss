@@ -1,22 +1,25 @@
 .stage {
   --device-scale: 1;
+  --stage-gutter: clamp(40px, 5vw, 96px);
 
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   align-items: center;
   gap: clamp(40px, 4vw, 72px);
+  row-gap: 24px;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 32px clamp(40px, 5vw, 96px);
+  padding: 32px var(--stage-gutter) 0;
   background-color: $mist;
   color: $deep-forest;
 
-  @media (max-height: 980px) { --device-scale: 0.9; }
-  @media (max-height: 880px) { --device-scale: 0.8; }
-  @media (max-height: 780px) { --device-scale: 0.7; }
+  @media (max-height: 980px) { --device-scale: 0.85; }
+  @media (max-height: 880px) { --device-scale: 0.74; }
+  @media (max-height: 780px) { --device-scale: 0.70; }
 
   &__blob {
     position: absolute;
@@ -30,6 +33,8 @@
       height: 560px;
       border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
       background: rgba($deep-forest, 0.06);
+
+      animation: stage-blob-mist 14s ease-in-out infinite alternate;
     }
 
     &--yellow {
@@ -39,6 +44,8 @@
       height: 420px;
       border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
       background: rgba($golden-yellow, 0.35);
+
+      animation: stage-blob-yellow 11s ease-in-out infinite alternate;
     }
   }
 
@@ -73,12 +80,14 @@
     font-size: clamp(34px, calc(2.4vw + 10px), 44px);
     font-weight: 700;
     line-height: 1.05;
+    text-wrap: balance;
   }
 
   &__text {
     margin: 0;
     font-size: 17px;
     line-height: 1.5;
+    text-wrap: pretty;
     color: $smoky-mauve;
   }
 
@@ -142,20 +151,92 @@
     width: 100%;
   }
 
-    // Narrower laptops: two columns, the QR block moves under the intro
+  &__footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 60px;
+    margin-inline: calc(-1 * var(--stage-gutter));
+    padding-inline: var(--stage-gutter);
+    border-top: 1px solid rgba($deep-forest, 0.1);
+    background: rgba($warm-porcelain, 0.85);
+
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  &__byline {
+    margin: 0;
+    font-size: 13px;
+    color: $smoky-mauve;
+
+    strong {
+      color: $deep-forest;
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: $deep-forest;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $deep-forest; // stops Bootstrap's link hover colour
+      background: rgba($deep-forest, 0.08);
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__about {
+    gap: 8px;
+  }
+
+  // Narrower laptops: two columns, the QR block moves under the intro
   @media (max-width: 1279px) {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr auto;
     grid-template-areas:
       "intro  device"
-      "aside  device";
-    align-content: center;
+      "aside  device"
+      "footer footer";
     row-gap: 32px;
 
-    &__intro  { grid-area: intro; justify-self: start; max-width: 520px; }
+    &__footer {
+      grid-area: footer;
+    }
+
+    &__intro  { grid-area: intro; justify-self: start; max-width: 520px; align-self: end; }
     &__device { grid-area: device; }
 
     &__aside {
       grid-area: aside;
+      align-self: start;
       display: grid;
       grid-template-columns: auto 1fr;
       grid-template-areas:
@@ -174,5 +255,34 @@
     &__heading   { grid-area: heading; align-self: end; }
     &__aside &__text { grid-area: text; align-self: start; }
     &__platforms { grid-area: platforms; }
+  }
+}
+
+// Slow morph plus a small drift: the shape changing is what the eye notices.
+@keyframes stage-blob-mist {
+  from {
+    border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    border-radius: 58% 42% 52% 48% / 42% 58% 44% 56%;
+    transform: translate(40px, 24px) rotate(10deg);
+  }
+}
+
+@keyframes stage-blob-yellow {
+  from {
+    border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    border-radius: 44% 56% 58% 42% / 56% 44% 52% 48%;
+    transform: translate(-32px, -24px) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__blob {
+    animation: none;
   }
 }

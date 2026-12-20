@@ -38,5 +38,59 @@
     background: #fff;
     color: $deep-forest;
     cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $deep-forest;
+      outline-offset: 2px;
+    }
+  }
+
+  &--side {
+    width: 560px;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 32px 36px 28px;
+    border-radius: 0;
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+  }
+
+  &--side &__close {
+    top: 28px;
+    right: 36px;
+    background: $mist;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 56px;
+  }
+
+  &__eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $smoky-mauve;
+  }
+
+  &__title {
+    font-family: $headers-font;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  &__footer {
+    margin-top: auto; // pushes it to the bottom of the open side sheet
   }
 }

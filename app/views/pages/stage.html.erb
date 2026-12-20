@@ -1,5 +1,4 @@
-
-<div class="stage">
+<div class="stage" data-controller="sheet">
 
   <div class="stage__blob stage__blob--mist" aria-hidden="true"></div>
   <div class="stage__blob stage__blob--yellow" aria-hidden="true"></div>
@@ -11,7 +10,7 @@
     </div>
 
     <h1 class="stage__title">
-      Jump rope workouts, built around what you want to train.
+      Jump rope workouts, built for you.
     </h1>
 
     <p class="stage__text">
@@ -60,4 +59,263 @@
         steps: android_install_steps %>
     </div>
   </aside>
+
+  <footer class="stage__footer">
+    <p class="stage__byline">
+      Built by <strong>Alex Kerespars</strong>, junior full-stack developer
+    </p>
+
+    <div class="stage__links">
+      <a href="https://github.com/akcodepro/skipo" target="_blank" rel="noopener noreferrer" class="stage__link">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        GitHub
+      </a>
+
+      <a href="https://www.linkedin.com/in/alex-kerespars/" target="_blank" rel="noopener noreferrer" class="stage__link">
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+        LinkedIn
+      </a>
+
+      <a href="mailto:akcodepro@gmail.com" class="stage__link">
+        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        Email
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="button button--secondary button--small stage__about"
+      data-action="click->sheet#open"
+    >
+      Behind the app
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </button>
+  </footer>
+
+  <dialog
+    class="sheet sheet--side"
+    data-sheet-target="dialog"
+    data-action="click->sheet#closeOnBackdrop"
+    aria-labelledby="about-title"
+  >
+    <div class="sheet__header">
+      <span class="sheet__eyebrow">Behind the app</span>
+
+      <h2 id="about-title" class="sheet__title">
+        Built solo, from idea to production
+      </h2>
+    </div>
+
+    <button
+      type="button"
+      class="sheet__close"
+      aria-label="Close"
+      data-action="click->sheet#close"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <div class="tabs" data-controller="tabs">
+
+      <div class="tabs__list" role="tablist" aria-label="About SKIPO">
+
+        <button
+          type="button"
+          id="tab-why"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-why"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          Why
+        </button>
+
+        <button
+          type="button"
+          id="tab-what"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-what"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          What you can do
+        </button>
+
+        <button
+          type="button"
+          id="tab-how"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-how"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          How it's built
+        </button>
+
+        <button
+          type="button"
+          id="tab-next"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-next"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          What's next
+        </button>
+
+      </div>
+
+      <section
+        id="panel-why"
+        class="tabs__panel about"
+        role="tabpanel"
+        aria-labelledby="tab-why"
+        data-tabs-target="panel"
+        tabindex="0"
+      >
+        <p class="about__text">
+          I jump rope at home, and no app had timers that worked the way I
+          wanted. So before SKIPO, I built my own in Apple Shortcuts.
+        </p>
+
+        <div class="about__compare">
+          <div class="about__card about__card--before">
+            <h3 class="about__heading">Before: my Shortcut</h3>
+            <ul class="about__points">
+              <li>The same pyramid every time</li>
+              <li>No way to pause</li>
+              <li>Audio cues only, easy to lose track</li>
+            </ul>
+          </div>
+
+          <div class="about__card about__card--now">
+            <h3 class="about__heading">Now: SKIPO</h3>
+            <ul class="about__points">
+              <li>A new workout every time</li>
+              <li>Pause or stop whenever you need</li>
+              <li>The current phase always on screen</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="panel-what"
+        class="tabs__panel about"
+        role="tabpanel"
+        aria-labelledby="tab-what"
+        data-tabs-target="panel"
+        tabindex="0"
+        hidden
+      >
+        <p class="about__text">
+          The full journey, live: build a workout, train, finish, share it,
+          and watch your progress grow.
+        </p>
+
+        <ul class="about__list">
+          <li class="about__card">
+            <h3 class="about__card-title">Build</h3>
+            <p class="about__card-text">Pick a duration, a focus and a difficulty. AI builds the workout.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Train</h3>
+            <p class="about__card-text">Work and rest timers on screen, with pause and stop.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Share</h3>
+            <p class="about__card-text">Post a finished workout to the feed, with a caption and photo.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Progress</h3>
+            <p class="about__card-text">Weekly and monthly activity, a calendar and your full history.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        id="panel-how"
+        class="tabs__panel about"
+        role="tabpanel"
+        aria-labelledby="tab-how"
+        data-tabs-target="panel"
+        tabindex="0"
+        hidden
+      >
+        <p class="about__text">
+          Rails 8.1, PostgreSQL and Hotwire, with Mistral for the AI. Ruby frames
+          every generation, so the model can only answer inside the rules.
+        </p>
+
+        <ul class="about__chips">
+          <li class="about__chip">Rails 8.1</li>
+          <li class="about__chip">PostgreSQL</li>
+          <li class="about__chip">Hotwire</li>
+          <li class="about__chip">Mistral</li>
+          <li class="about__chip">Solid Queue</li>
+          <li class="about__chip">Heroku</li>
+        </ul>
+
+        <ul class="about__list">
+          <li class="about__card">
+            <h3 class="about__card-title">Generation</h3>
+            <p class="about__card-text">Ruby picks the allowed moves, a JSON schema limits the answer, then Ruby repairs and validates it.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Jobs</h3>
+            <p class="about__card-text">Background jobs run as threads inside the web server: from 500+ MB and climbing to a flat 200 MB, no extra server.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Quality</h3>
+            <p class="about__card-text">CI on every pull request: RuboCop, Brakeman, bundler-audit, the test suite and a fresh seed run.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        id="panel-next"
+        class="tabs__panel about"
+        role="tabpanel"
+        aria-labelledby="tab-next"
+        data-tabs-target="panel"
+        tabindex="0"
+        hidden
+      >
+        <p class="about__text">SKIPO is live. Next up:</p>
+
+        <ul class="about__list">
+          <li class="about__card">
+            <h3 class="about__card-title">More varied workouts</h3>
+            <p class="about__card-text">Real differences between generations, including structures like pyramids.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Sound cues</h3>
+            <p class="about__card-text">Hear when work and rest start, without looking at the screen.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">A richer feed</h3>
+            <p class="about__card-text">Comment on posts, double-tap to like, see who liked a post.</p>
+          </li>
+          <li class="about__card">
+            <h3 class="about__card-title">Pick up where you left off</h3>
+            <p class="about__card-text">If the page reloads mid-workout, carry on from the same move.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <a href="https://github.com/akcodepro/skipo" target="_blank" rel="noopener noreferrer"
+        class="button button--block button--action sheet__footer">
+      <span>Explore the code on GitHub</span>
+      <span class="button__icon" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+  </dialog>
 </div>

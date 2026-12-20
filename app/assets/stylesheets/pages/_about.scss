@@ -1,0 +1,96 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  &__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: $smoky-mauve;
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $smoky-mauve;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  &__card--before {
+    background: $mist;
+  }
+
+  &__card--now {
+    box-shadow: inset 0 0 0 2px $deep-forest; // Forest outline: the side that wins
+  }
+
+  &__compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $deep-forest;
+  }
+
+  &__card-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  &__card-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: $smoky-mauve;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__chip {
+    padding: 5px 11px;
+    border: 1px solid rgba($deep-forest, 0.12);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
