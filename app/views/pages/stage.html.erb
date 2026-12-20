@@ -1,5 +1,4 @@
-
-<div class="stage">
+<div class="stage" data-controller="sheet">
 
   <div class="stage__blob stage__blob--mist" aria-hidden="true"></div>
   <div class="stage__blob stage__blob--yellow" aria-hidden="true"></div>
@@ -83,9 +82,37 @@
       </a>
     </div>
 
-    <button type="button" class="button button--secondary button--small stage__about">
+    <button
+      type="button"
+      class="button button--secondary button--small stage__about"
+      data-action="click->sheet#open"
+    >
       Behind the app
       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
     </button>
   </footer>
+
+  <dialog
+    class="sheet sheet--side"
+    data-sheet-target="dialog"
+    data-action="click->sheet#closeOnBackdrop"
+    aria-labelledby="about-title"
+  >
+    <div class="sheet__header">
+      <span class="sheet__eyebrow">Behind the app</span>
+
+      <h2 id="about-title" class="sheet__title">
+        Built solo, from idea to production
+      </h2>
+    </div>
+
+    <button
+      type="button"
+      class="sheet__close"
+      aria-label="Close"
+      data-action="click->sheet#close"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </dialog>
 </div>
