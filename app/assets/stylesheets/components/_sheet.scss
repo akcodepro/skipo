@@ -46,17 +46,19 @@
   }
 
   &--side {
-    margin: 0 0 0 auto;
-
     width: 560px;
     max-width: 100vw;
-
     height: 100dvh;
     max-height: none;
-
+    margin: 0 0 0 auto;
+    padding: 32px 36px 28px;
     border-radius: 0;
 
-    padding: 32px 36px 28px;
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
   }
 
   &--side &__close {

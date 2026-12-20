@@ -114,5 +114,112 @@
     >
       <i class="fa-solid fa-xmark" aria-hidden="true"></i>
     </button>
+
+    <div class="tabs" data-controller="tabs">
+
+      <div class="tabs__list" role="tablist" aria-label="About SKIPO">
+
+        <button
+          type="button"
+          id="tab-why"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-why"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          Why
+        </button>
+
+        <button
+          type="button"
+          id="tab-what"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-what"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          What works
+        </button>
+
+        <button
+          type="button"
+          id="tab-how"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-how"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          How it's built
+        </button>
+
+        <button
+          type="button"
+          id="tab-next"
+          class="tabs__tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-next"
+          data-tabs-target="tab"
+          data-action="click->tabs#select"
+        >
+          What's next
+        </button>
+
+      </div>
+
+      <section
+        id="panel-why"
+        class="tabs__panel"
+        role="tabpanel"
+        aria-labelledby="tab-why"
+        data-tabs-target="panel"
+        tabindex="0"
+      >
+        Why placeholder content.
+      </section>
+
+      <section
+        id="panel-what"
+        class="tabs__panel"
+        role="tabpanel"
+        aria-labelledby="tab-what"
+        data-tabs-target="panel"
+        tabindex="0"
+        hidden
+      >
+        What works placeholder content.
+      </section>
+
+      <section
+        id="panel-how"
+        class="tabs__panel"
+        role="tabpanel"
+        aria-labelledby="tab-how"
+        data-tabs-target="panel"
+        tabindex="0"
+        hidden
+      >
+        How it's built placeholder content.
+      </section>
+
+      <section
+        id="panel-next"
+        class="tabs__panel"
+        role="tabpanel"
+        aria-labelledby="tab-next"
+        data-tabs-target="panel"
+        tabindex="0"
+        hidden
+      >
+        What's next placeholder content.
+      </section>
+
+    </div>
   </dialog>
 </div>

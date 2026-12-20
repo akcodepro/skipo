@@ -1,0 +1,46 @@
+.tabs {
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: $mist;
+  }
+
+  &__tab {
+    min-height: 40px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 999px;
+
+    background: transparent;
+    color: $deep-forest;
+
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background: rgba($deep-forest, 0.08);
+    }
+
+    &[aria-selected="true"] {
+      background: $deep-forest;
+      color: $warm-porcelain;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $deep-forest;
+      outline-offset: 2px;
+    }
+  }
+
+  &__panel {
+    margin-top: 18px;
+  }
+}

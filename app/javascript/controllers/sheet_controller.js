@@ -18,8 +18,13 @@ export default class extends Controller {
   }
 
   closeOnBackdrop(event) {
-    if (event.target === this.dialogTarget) {
-      this.close()
-    }
+    if (event.target !== this.dialogTarget) return
+
+    const box = this.dialogTarget.getBoundingClientRect()
+    const inside =
+      event.clientX >= box.left && event.clientX <= box.right &&
+      event.clientY >= box.top && event.clientY <= box.bottom
+
+    if (!inside) this.close()
   }
 }
