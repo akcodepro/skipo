@@ -4,7 +4,7 @@
 
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-rows: 1fr auto;
@@ -159,6 +159,10 @@
     padding-inline: var(--stage-gutter);
     border-top: 1px solid rgba($deep-forest, 0.1);
     background: rgba($warm-porcelain, 0.85);
+
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
   }
 
   &__byline {
@@ -214,17 +218,23 @@
   // Narrower laptops: two columns, the QR block moves under the intro
   @media (max-width: 1279px) {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr auto;
     grid-template-areas:
       "intro  device"
-      "aside  device";
-    align-content: center;
+      "aside  device"
+      "footer footer";
     row-gap: 32px;
 
-    &__intro  { grid-area: intro; justify-self: start; max-width: 520px; }
+    &__footer {
+      grid-area: footer;
+    }
+
+    &__intro  { grid-area: intro; justify-self: start; max-width: 520px; align-self: end; }
     &__device { grid-area: device; }
 
     &__aside {
       grid-area: aside;
+      align-self: start;
       display: grid;
       grid-template-columns: auto 1fr;
       grid-template-areas:
