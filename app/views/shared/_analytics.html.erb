@@ -1,0 +1,4 @@
+<%# Umami: cookieless visit counts, production only (#232) %>
+<% if Rails.env.production? %>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="ae51af30-ca21-4671-b412-d76f9ce3543e"></script>
+<% end %>
