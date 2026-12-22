@@ -1,4 +1,14 @@
 class WorkoutSessionsController < ApplicationController
+  rate_limit to: 5, within: 1.hour,
+             by: -> { current_user.demo? ? request.remote_ip : current_user.id },
+             only: :create,
+             with: -> {
+               redirect_back(
+                 fallback_location: root_path,
+                 alert: "Easy, tiger! You've reached the session limit. Please try again later."
+               )
+             }
+
   RANGES = {
     "3m" => "3M",
     "1y" => "1Y",

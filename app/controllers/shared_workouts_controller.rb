@@ -1,4 +1,14 @@
 class SharedWorkoutsController < ApplicationController
+  rate_limit to: 5, within: 1.hour,
+             by: -> { current_user.demo? ? request.remote_ip : current_user.id },
+             only: :create,
+             with: -> {
+               redirect_back(
+                 fallback_location: shared_workouts_path,
+                 alert: "Easy, tiger! You've reached the sharing limit. Please try again later."
+               )
+             }
+
   before_action :set_workout_session, only: %i[ create ]
   before_action :set_shared_workout, only: %i[ update ]
 

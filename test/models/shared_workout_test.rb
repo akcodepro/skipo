@@ -82,4 +82,14 @@ class SharedWorkoutTest < ActiveSupport::TestCase
     refute shared_workout.valid?
     assert_includes shared_workout.errors[:workout_session], "must belong to the same user"
   end
+
+  test "caption is limited to 100 characters" do
+    too_long = SharedWorkout.new(caption: "a" * 101)
+    too_long.valid?
+    assert too_long.errors.added?(:caption, :too_long, count: 100)
+
+    just_right = SharedWorkout.new(caption: "a" * 100)
+    just_right.valid?
+    assert_empty just_right.errors[:caption]
+  end
 end
