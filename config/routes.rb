@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Security: Block unused Active Storage direct uploads (audit A2, #235).
+  post "/rails/active_storage/direct_uploads", to: ->(_env) { [ 404, {}, [] ] }
+
   devise_for :users, controllers: {
     registrations: "users/registrations"
   }
