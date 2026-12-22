@@ -13,7 +13,7 @@
       <%= f.label :caption, class: "workout-complete__field-label" do %>
         Caption <span class="workout-complete__optional">optional</span>
       <% end %>
-      <%= f.text_area :caption, placeholder: "How did it feel?", class: "workout-complete__input" %>
+      <%= f.text_area :caption, maxlength: 100, placeholder: "How did it feel?", class: "workout-complete__input" %>
     </div>
 
     <% if current_user.demo? %>

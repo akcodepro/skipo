@@ -17,6 +17,7 @@ class SharedWorkout < ApplicationRecord
   has_many :likes, dependent: :destroy
 
   validates :workout_session_id, uniqueness: { message: "is already out there." }
+  validates :caption, length: { maximum: 100 }
 
   has_one_attached :photo, service: :cloudinary_workout_photos do |attachable|
     attachable.variant :feed, resize_to_fill: [ 1080, 720 ], format: :webp, preprocessed: true
