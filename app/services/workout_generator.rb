@@ -183,7 +183,7 @@ class WorkoutGenerator
 
     JSON.parse(response.content)
 
-  rescue RubyLLM::Error, JSON::ParserError => error
+  rescue RubyLLM::Error, Faraday::Error, JSON::ParserError => error
     raise GenerationError, "AI request failed: #{error.class}: #{error.message}"
   end
 

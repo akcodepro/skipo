@@ -139,6 +139,19 @@ class WorkoutGeneratorTest < ActiveSupport::TestCase
     end
   end
 
+  test "wraps Faraday timeout errors as GenerationError" do
+    RubyLLM.stub(:chat, proc { raise Faraday::TimeoutError, "timed out" }) do
+      assert_no_difference("Workout.count") do
+        error = assert_raises(WorkoutGenerator::GenerationError) do
+          @generator.call
+        end
+
+        assert_includes error.message, "Faraday::TimeoutError"
+        assert_includes error.message, "timed out"
+      end
+    end
+  end
+
   private
 
   def fake_ai_answer
