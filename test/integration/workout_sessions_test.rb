@@ -204,4 +204,16 @@ class WorkoutSessionsTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='celebrate']", count: 0
     assert_select ".workout-complete__note"
   end
+
+  test "finishing an already saved session again keeps the first result" do
+    @workout_session.update!(status: "completed", completed_at: Time.current, actual_duration_seconds: 300)
+
+    patch workout_session_path(@workout_session), params: {
+      workout_session: { status: "completed", actual_duration_seconds: 120 }
+    }
+
+    assert_redirected_to workout_session_path(@workout_session)
+    assert_nil flash[:alert]
+    assert_equal 300, @workout_session.reload.actual_duration_seconds
+  end
 end

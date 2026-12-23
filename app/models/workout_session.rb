@@ -108,4 +108,8 @@ class WorkoutSession < ApplicationRecord
       [ date, totals.fetch(date, 0) ]
     end
   end
+
+  def finished?
+    completed? || stopped?
+  end
 end
