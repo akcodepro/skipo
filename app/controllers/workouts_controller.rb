@@ -1,10 +1,24 @@
 class WorkoutsController < ApplicationController
   rate_limit  to: 10, within: 24.hours,
               only: :create,
+              name: "generation-per-user",
+              by: -> { current_user.demo? ? request.remote_ip : current_user.id },
               with: -> {
                 redirect_back(
                   fallback_location: new_workout_path,
                   alert: "Easy, tiger! You've reached today's generation limit. Please try again tomorrow."
+                )
+              }
+
+  rate_limit  to: 250,
+              within: 24.hours,
+              only: :create,
+              name: "generation-global",
+              by: -> { "everyone" },
+              with: -> {
+                redirect_back(
+                  fallback_location: new_workout_path,
+                  alert: "SKIPO's coach needs a breather. Please try again tomorrow."
                 )
               }
 
