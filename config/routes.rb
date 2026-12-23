@@ -3,7 +3,8 @@ Rails.application.routes.draw do
   post "/rails/active_storage/direct_uploads", to: ->(_env) { [ 404, {}, [] ] }
 
   devise_for :users, controllers: {
-    registrations: "users/registrations"
+    registrations: "users/registrations",
+    sessions: "users/sessions"
   }
 
   authenticated :user do
