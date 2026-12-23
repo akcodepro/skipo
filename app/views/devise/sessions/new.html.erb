@@ -44,7 +44,9 @@
           Remember me
         </label>
 
-        <%= link_to "Forgot password?", new_password_path(resource_name), class: "auth__link" %>
+        <% if devise_mapping.recoverable? %>
+          <%= link_to "Forgot password?", new_password_path(resource_name), class: "auth__link" %>
+        <% end %>
       </div>
     <% end %>
 
