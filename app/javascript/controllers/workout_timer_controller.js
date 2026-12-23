@@ -15,7 +15,7 @@ export default class extends Controller {
     "pauseButton"
   ]
 
-  static values = { exercises: Array }
+  static values = { exercises: Array, sessionId: Number }
 
   static READY_SECONDS = 5
 
@@ -210,9 +210,36 @@ export default class extends Controller {
   }
 
   finish(status) {
+    const result = { status, duration: this.elapsedSeconds() }
+    this.savePending(result)
+    this.submit(result)
+  }
+
+  submit({ status, duration }) {
     this.statusTarget.value = status
-    this.actualDurationTarget.value = this.elapsedSeconds()
+    this.actualDurationTarget.value = duration
     this.formTarget.requestSubmit()
+  }
+
+  // Called by turbo:submit-end on the form
+  saved(event) {
+    if (event.detail.success) {
+      this.clearPending() // the server has it: the note can go
+    }
+    // failure: the note stays. The message and retry come next
+  }
+
+  get pendingKey() {
+    return `skipo:pending-finish:${this.sessionIdValue}`
+  }
+
+  // try/catch: Safari's private browsing can refuse localStorage
+  savePending(result) {
+    try { localStorage.setItem(this.pendingKey, JSON.stringify(result)) } catch {}
+  }
+
+  clearPending() {
+    try { localStorage.removeItem(this.pendingKey) } catch {}
   }
 
   stop() {
