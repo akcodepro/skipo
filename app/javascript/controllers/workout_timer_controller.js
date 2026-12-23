@@ -12,7 +12,8 @@ export default class extends Controller {
     "status",
     "actualDuration",
     "stopButton",
-    "pauseButton"
+    "pauseButton",
+    "saveNotice"
   ]
 
   static values = { exercises: Array, sessionId: Number }
@@ -30,6 +31,11 @@ export default class extends Controller {
   }
 
   connect() {
+    if (this.readPending()) {
+      this.retry()
+      return
+    }
+
     this.index = 0
     this.phase = "ready"
     this.phaseEndsAt = Date.now() + this.constructor.READY_SECONDS * 1000
@@ -224,9 +230,11 @@ export default class extends Controller {
   // Called by turbo:submit-end on the form
   saved(event) {
     if (event.detail.success) {
-      this.clearPending() // the server has it: the note can go
+      this.clearPending()
+      this.saveNoticeTarget.hidden = true
+    } else {
+      this.saveNoticeTarget.hidden = false
     }
-    // failure: the note stays. The message and retry come next
   }
 
   get pendingKey() {
@@ -314,5 +322,22 @@ export default class extends Controller {
     }
 
     return this.index
+  }
+
+  retry() {
+    const result = this.readPending()
+
+    if (!result) return
+
+    this.saveNoticeTarget.hidden = true
+    this.submit(result)
+  }
+
+  readPending() {
+    try {
+      return JSON.parse(localStorage.getItem(this.pendingKey))
+    } catch {
+      return null
+    }
   }
 }
