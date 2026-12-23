@@ -66,6 +66,13 @@ class WorkoutSessionsController < ApplicationController
 
   def update
     workout_session = current_user.workout_sessions.find(params[:id])
+
+    # A retry of a save that already went through: show the result, change nothing (#238)
+    if workout_session.finished?
+      redirect_to workout_session_path(workout_session)
+      return
+    end
+
     unless workout_session.in_progress?
       redirect_to workout_session_path(workout_session), alert: "This session is no longer in progress."
       return

@@ -178,6 +178,24 @@
   &--cooldown &__next {
     visibility: hidden;
   }
+
+  &__save-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 16px;
+    background: $warm-porcelain;
+    color: $deep-forest;
+  }
+
+  &__save-text {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
 }
 
 @keyframes workout-wave {

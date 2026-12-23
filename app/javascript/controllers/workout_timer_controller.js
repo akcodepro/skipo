@@ -12,10 +12,11 @@ export default class extends Controller {
     "status",
     "actualDuration",
     "stopButton",
-    "pauseButton"
+    "pauseButton",
+    "saveNotice"
   ]
 
-  static values = { exercises: Array }
+  static values = { exercises: Array, sessionId: Number }
 
   static READY_SECONDS = 5
 
@@ -30,6 +31,11 @@ export default class extends Controller {
   }
 
   connect() {
+    if (this.readPending()) {
+      this.retry()
+      return
+    }
+
     this.index = 0
     this.phase = "ready"
     this.phaseEndsAt = Date.now() + this.constructor.READY_SECONDS * 1000
@@ -210,9 +216,38 @@ export default class extends Controller {
   }
 
   finish(status) {
+    const result = { status, duration: this.elapsedSeconds() }
+    this.savePending(result)
+    this.submit(result)
+  }
+
+  submit({ status, duration }) {
     this.statusTarget.value = status
-    this.actualDurationTarget.value = this.elapsedSeconds()
+    this.actualDurationTarget.value = duration
     this.formTarget.requestSubmit()
+  }
+
+  // Called by turbo:submit-end on the form
+  saved(event) {
+    if (event.detail.success) {
+      this.clearPending()
+      this.saveNoticeTarget.hidden = true
+    } else {
+      this.saveNoticeTarget.hidden = false
+    }
+  }
+
+  get pendingKey() {
+    return `skipo:pending-finish:${this.sessionIdValue}`
+  }
+
+  // try/catch: Safari's private browsing can refuse localStorage
+  savePending(result) {
+    try { localStorage.setItem(this.pendingKey, JSON.stringify(result)) } catch {}
+  }
+
+  clearPending() {
+    try { localStorage.removeItem(this.pendingKey) } catch {}
   }
 
   stop() {
@@ -287,5 +322,22 @@ export default class extends Controller {
     }
 
     return this.index
+  }
+
+  retry() {
+    const result = this.readPending()
+
+    if (!result) return
+
+    this.saveNoticeTarget.hidden = true
+    this.submit(result)
+  }
+
+  readPending() {
+    try {
+      return JSON.parse(localStorage.getItem(this.pendingKey))
+    } catch {
+      return null
+    }
   }
 }

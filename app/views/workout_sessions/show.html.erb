@@ -6,7 +6,9 @@
       id: "workout_session",
       data: {
         controller: "workout-timer wake-lock",
-        workout_timer_exercises_value: timer_exercises(@workout_session.workout)
+        action: "online@window->workout-timer#retry",
+        workout_timer_exercises_value: timer_exercises(@workout_session.workout),
+        workout_timer_session_id_value: @workout_session.id
       } do %>
 
     <%# Accessible page heading %>
@@ -87,7 +89,10 @@
     </div>
 
     <%= form_with model: @workout_session,
-      data: { workout_timer_target: "form" } do |f| %>
+      data: {
+        workout_timer_target: "form",
+        action: "turbo:submit-end->workout-timer#saved"
+      } do |f| %>
 
       <%= f.hidden_field :status,
         value: "",
@@ -97,6 +102,18 @@
         value: "",
         data: { workout_timer_target: "actualDuration" } %>
     <% end %>
+
+    <div class="workout-session__save-notice"
+         data-workout-timer-target="saveNotice"
+         hidden>
+      <p class="workout-session__save-text">Not saved yet. Check your connection.</p>
+
+      <button type="button"
+              class="button button--secondary button--small"
+              data-action="workout-timer#retry">
+        Retry
+      </button>
+    </div>
   <% end %>
 <% else %>
   <%= render "workout_sessions/complete", workout_session: @workout_session %>
