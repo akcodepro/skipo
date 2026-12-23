@@ -13,7 +13,7 @@ class User < ApplicationRecord
   MAX_PROFILE_PHOTO_SIZE = 10.megabytes
 
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable
+         :rememberable, :validatable
 
   has_many :workouts, dependent: :destroy
   has_many :workout_sessions, dependent: :destroy
