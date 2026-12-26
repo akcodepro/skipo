@@ -20,6 +20,8 @@ export default class extends Controller {
 
   static READY_SECONDS = 5
 
+  static STALE_AFTER_MS = 2 * 60 * 1000 // away longer than this: restore paused
+
   static LABELS = {
     ready: "Get ready!",
     work: "Jump!",
@@ -36,15 +38,21 @@ export default class extends Controller {
       return
     }
 
-    this.index = 0
-    this.phase = "ready"
-    this.phaseEndsAt = Date.now() + this.constructor.READY_SECONDS * 1000
-    this.workoutStartsAt = this.phaseEndsAt
-    this.pausedAt = null
+    if (!this.restoreState()) {
+      this.index = 0
+      this.phase = "ready"
+      this.phaseEndsAt = Date.now() + this.constructor.READY_SECONDS * 1000
+      this.workoutStartsAt = this.phaseEndsAt
+      this.pausedAt = null
+    }
 
     this.render()
 
-    this.interval = setInterval(() => this.tick(), 1000)
+    if (this.pausedAt === null) {
+      this.interval = setInterval(() => this.tick(), 1000)
+    } else {
+      this.updatePauseButton(true)   // restored paused: the button must say Resume
+    }
   }
 
   disconnect() {
@@ -57,6 +65,8 @@ export default class extends Controller {
     }
 
     this.render()
+
+    this.saveState()
   }
 
   advance() {
@@ -216,6 +226,7 @@ export default class extends Controller {
   }
 
   finish(status) {
+    this.clearState()
     const result = { status, duration: this.elapsedSeconds() }
     this.savePending(result)
     this.submit(result)
@@ -290,6 +301,8 @@ export default class extends Controller {
     }
 
     this.render()
+
+    this.saveState()
   }
 
   updatePauseButton(paused) {
@@ -339,5 +352,37 @@ export default class extends Controller {
     } catch {
       return null
     }
+  }
+
+  get stateKey() {
+    return `skipo:timer:${this.sessionIdValue}`
+  }
+
+  saveState() {
+    if (this.phase === "done" || this.phase === "stopped") return   // over: nothing to resume
+    const state = {
+      index: this.index, phase: this.phase,
+      phaseEndsAt: this.phaseEndsAt, workoutStartsAt: this.workoutStartsAt,
+      pausedAt: this.pausedAt, savedAt: Date.now()
+    }
+    try { localStorage.setItem(this.stateKey, JSON.stringify(state)) } catch {}
+  }
+
+  restoreState() {
+    let saved
+    try { saved = JSON.parse(localStorage.getItem(this.stateKey)) } catch { return false }
+    if (!saved) return false
+
+    ;({ index: this.index, phase: this.phase, phaseEndsAt: this.phaseEndsAt, workoutStartsAt: this.workoutStartsAt, pausedAt: this.pausedAt } = saved)
+
+    // Gone too long: freeze the clock at the moment they left
+    if (this.pausedAt === null && Date.now() - saved.savedAt > this.constructor.STALE_AFTER_MS) {
+      this.pausedAt = saved.savedAt
+    }
+    return true
+  }
+
+  clearState() {
+    try { localStorage.removeItem(this.stateKey) } catch {}
   }
 }

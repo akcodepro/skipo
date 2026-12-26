@@ -1,4 +1,8 @@
 <% if @workout_session.in_progress? %>
+  <% content_for :head do %>
+    <%# Don't let Turbo cache the live timer: Back must ask the server again (#85) %>
+    <meta name="turbo-cache-control" content="no-cache">
+  <% end %>
   <% content_for :hide_header, true %>
   <% content_for :hide_navbar, true %>
 
