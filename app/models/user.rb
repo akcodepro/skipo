@@ -20,6 +20,8 @@ class User < ApplicationRecord
   has_many :shared_workouts, dependent: :destroy
   has_many :likes, dependent: :destroy
 
+  has_one :hevy_connection, dependent: :destroy
+
   validates :display_name, presence: true, length: { maximum: 100 }
 
   validates :username,
