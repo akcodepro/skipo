@@ -105,6 +105,27 @@ class HevyConnectionsTest < ActionDispatch::IntegrationTest
     assert_equal "Hevy sync is unavailable for the demo account.", flash[:alert]
   end
 
+  test "connected user can disconnect Hevy" do
+    HevyConnection.create!(
+      user: @user,
+      hevy_user_id: "12345",
+      username: "testuser",
+      access_token: "test_access_token",
+      refresh_token: "test_refresh_token",
+      expires_at: 1.hour.from_now
+    )
+
+    assert_difference("HevyConnection.count", -1) do
+      delete hevy_disconnect_path
+    end
+
+    assert_redirected_to workout_sessions_path
+    assert_equal(
+      "Disconnected from Hevy. You can also remove SKIPO in Hevy under Settings → Apps and AI plugins.",
+      flash[:notice]
+    )
+  end
+
   private
 
   def start_connect

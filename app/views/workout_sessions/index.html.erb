@@ -11,6 +11,10 @@
     <p>
       Auto-syncing workouts to Hevy · @<%= current_user.hevy_connection.username %>
     </p>
+
+    <%= button_to "Disconnect", hevy_disconnect_path,
+      method: :delete,
+      form: { data: { turbo_confirm: "Disconnect Hevy? New workouts will stop syncing." } } %>
   <% else %>
     <p>
       Send your finished workouts to Hevy. SKIPO only asks to log
