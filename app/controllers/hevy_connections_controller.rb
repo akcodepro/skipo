@@ -1,4 +1,6 @@
 class HevyConnectionsController < ApplicationController
+  before_action :block_demo_account
+
   AUTHORIZE_URL = "https://hevy.com/oauth/authorize"
 
   def connect
@@ -38,5 +40,13 @@ class HevyConnectionsController < ApplicationController
     redirect_to workout_sessions_path, alert: "This Hevy account is already linked to another SKIPO account."
   rescue HevyOauth::Error
     redirect_to workout_sessions_path, alert: "Couldn't connect to Hevy. Please try again."
+  end
+
+  private
+
+  def block_demo_account
+    return unless current_user.demo?
+
+    redirect_to workout_sessions_path, alert: "Hevy sync is unavailable for the demo account."
   end
 end
