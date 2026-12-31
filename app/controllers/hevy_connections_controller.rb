@@ -42,6 +42,11 @@ class HevyConnectionsController < ApplicationController
     redirect_to workout_sessions_path, alert: "Couldn't connect to Hevy. Please try again."
   end
 
+  def destroy
+    current_user.hevy_connection&.destroy
+    redirect_to workout_sessions_path, notice: "Disconnected from Hevy. You can also remove SKIPO in Hevy under Settings → Apps and AI plugins."
+  end
+
   private
 
   def block_demo_account
