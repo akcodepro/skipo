@@ -93,6 +93,18 @@ class HevyConnectionsTest < ActionDispatch::IntegrationTest
     )
   end
 
+  test "the demo account can't connect Hevy" do
+    sign_out @user
+    demo = create_user(name: "Jamie")
+    demo.update!(demo: true)
+    sign_in demo
+
+    post hevy_connect_path
+
+    assert_redirected_to workout_sessions_path
+    assert_equal "Hevy sync is unavailable for the demo account.", flash[:alert]
+  end
+
   private
 
   def start_connect

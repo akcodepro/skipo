@@ -5,7 +5,9 @@
 
 
 <div class="progress-page">
-  <% if current_user.hevy_connection %>
+  <% if current_user.demo? %>
+    <p>Hevy sync is unavailable for the demo account. Sign up to try it.</p>
+  <% elsif current_user.hevy_connection %>
     <p>
       Auto-syncing workouts to Hevy · @<%= current_user.hevy_connection.username %>
     </p>
