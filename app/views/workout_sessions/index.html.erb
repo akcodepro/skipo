@@ -7,6 +7,7 @@
 <div class="progress-page">
   <% if current_user.demo? %>
     <p>Hevy sync is unavailable for the demo account. Sign up to try it.</p>
+
   <% elsif current_user.hevy_connection %>
     <p>
       Auto-syncing workouts to Hevy · @<%= current_user.hevy_connection.username %>
@@ -15,6 +16,7 @@
     <%= button_to "Disconnect", hevy_disconnect_path,
       method: :delete,
       form: { data: { turbo_confirm: "Disconnect Hevy? New workouts will stop syncing." } } %>
+
   <% else %>
     <p>
       Send your finished workouts to Hevy. SKIPO only asks to log
@@ -23,7 +25,13 @@
 
     <%= button_to "Connect Hevy", hevy_connect_path,
           form: { target: "_top", data: { turbo: false } } %>
+
+    <p data-controller="ios-app-hint" hidden>
+      On iPhone, open SKIPO in Safari to connect Hevy.
+      The Home Screen app can't finish the sign-in.
+    </p>
   <% end %>
+
   <div class="progress-page__header">
     <h1 class="progress-page__title">Progress</h1>
     <%= render "workout_sessions/range_switch" %>
