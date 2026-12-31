@@ -33,6 +33,12 @@ Rails.application.routes.draw do
       get :generating
     end
   end
+
+  scope :hevy, as: :hevy do
+    post "connect", to: "hevy_connections#connect", as: :connect
+    get "callback", to: "hevy_connections#callback", as: :callback
+  end
+
   # Health check for uptime monitors: returns 200 if the app boots.
   get "up" => "rails/health#show", as: :rails_health_check
 end

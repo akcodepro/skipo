@@ -5,6 +5,19 @@
 
 
 <div class="progress-page">
+  <% if current_user.hevy_connection %>
+    <p>
+      Auto-syncing workouts to Hevy · @<%= current_user.hevy_connection.username %>
+    </p>
+  <% else %>
+    <p>
+      Send your finished workouts to Hevy. SKIPO only asks to log
+      workouts, and each post says "Logged from SKIPO".
+    </p>
+
+    <%= button_to "Connect Hevy", hevy_connect_path,
+          form: { target: "_top", data: { turbo: false } } %>
+  <% end %>
   <div class="progress-page__header">
     <h1 class="progress-page__title">Progress</h1>
     <%= render "workout_sessions/range_switch" %>
